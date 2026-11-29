@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ./jimma_voice_app
+        working-directory: jimma_voice_app
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -17,12 +17,25 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.24.0
+      - name: Refresh Android Gradle structure while keeping signing & lib
+        run: |
+          cp -r android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml || true
+          cp -r android/key.properties /tmp/key.properties || true
+          cp -r android/*.jks /tmp/ 2>/dev/null || true
+          cp -r android/app/*.jks /tmp/ 2>/dev/null || true
+          cp -r android/app/build.gradle* /tmp/ 2>/dev/null || true
+          flutter create --platforms=android --org com.ethiovoice.chat .
+          cp /tmp/AndroidManifest.xml android/app/src/main/AndroidManifest.xml 2>/dev/null || true
+          cp /tmp/key.properties android/key.properties 2>/dev/null || true
+          cp /tmp/*.jks android/ 2>/dev/null || true
+          cp /tmp/*.jks android/app/ 2>/dev/null || true
+          cp /tmp/build.gradle* android/app/ 2>/dev/null || true
       - run: flutter pub get
       - run: flutter build appbundle --release
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v3.7.0
           name: Voice Chat ET v3.7.0 (Build 19)
-          files: ./jimma_voice_app/build/app/outputs/bundle/release/app-release.aab
+          files: jimma_voice_app/build/app/outputs/bundle/release/app-release.aab
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
