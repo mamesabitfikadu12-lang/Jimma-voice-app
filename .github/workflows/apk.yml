@@ -34,7 +34,7 @@ jobs:
           cp /tmp/build.gradle* android/app/ 2>/dev/null || true
           sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 35/g; s/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 35/g; s/compileSdk = 34/compileSdk = 35/g; s/compileSdkVersion 34/compileSdkVersion 35/g' android/app/build.gradle*
           sed -i 's/targetSdk = flutter.targetSdkVersion/targetSdk = 35/g; s/targetSdkVersion flutter.targetSdkVersion/targetSdkVersion 35/g; s/targetSdk = 34/targetSdk = 35/g; s/targetSdkVersion 34/targetSdkVersion 35/g' android/app/build.gradle*
-          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 21/g; s/minSdkVersion flutter.minSdkVersion/minSdkVersion 21/g' android/app/build.gradle*
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/g; s/minSdkVersion flutter.minSdkVersion/minSdkVersion 24/g' android/app/build.gradle*
           sed -i 's/com\.android\.application" version "[0-9.]*"/com.android.application" version "8.6.0"/g' android/settings.gradle*
           sed -i 's/gradle-[0-9.]*-all\.zip/gradle-8.7-all.zip/g; s/gradle-[0-9.]*-bin\.zip/gradle-8.7-bin.zip/g' android/gradle/wrapper/gradle-wrapper.properties
       - run: flutter pub get
