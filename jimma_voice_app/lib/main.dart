@@ -751,7 +751,7 @@ RoomSeatSyncService.connect(rId);
                   child: Container(
                     decoration: BoxDecoration(color: sel ? Colors.teal.withOpacity(0.3) : const Color(0xFF1E293B), borderRadius: BorderRadius.circular(12), border: Border.all(color: sel ? Colors.tealAccent : Colors.white12, width: sel ? 2 : 1)),
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: List<Widget>.of({
-                      Text(g['ic'] as String, style: const TextStyle(fontSize: 24)),
+                      Image.network('https://://mosabitshob.com/assets/gifts/gift_' + ((i % 15) + 1).toString() + '.png', width: 38, height: 38, errorBuilder: (_, __, ___) => Text(g['ic'] as String, style: const TextStyle(fontSize: 24))),
                       Text(g['name'] as String, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.white)),
                       Text('🪙 ${g['cost']}', style: const TextStyle(fontSize: 9.5, color: Colors.amber)),
                     })),
@@ -1001,6 +1001,32 @@ class MeTabPage extends StatelessWidget {
       const SizedBox(height: 12),
       ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.monetization_on, color: Colors.amber), title: const Text('Coin Store & ShegerPay / USDT', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => UsdtGlobalCashoutPage(onUpdated: _cb)))),
       ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.card_giftcard, color: Colors.greenAccent), title: const Text('Daily Tasks & Invite (+500 Coins)', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => TaskCenterPage(onUpd: _cb)))),
+      ListTile(
+        tileColor: const Color(0xFF151528),
+        leading: const Icon(Icons.auto_awesome, color: Colors.amber),
+        title: const Text('VIP Avatar Frames & Banners (15+)', style: TextStyle(color: Colors.white)),
+        subtitle: const Text('Equip purchased 3D frames & room banners', style: TextStyle(color: Colors.white60, fontSize: 12)),
+        onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => Scaffold(
+          backgroundColor: const Color(0xFF0A0A14),
+          appBar: AppBar(backgroundColor: const Color(0xFF121224), title: const Text('VIP Frames & Banners', style: TextStyle(color: Colors.white))),
+          body: GridView.builder(
+            padding: const EdgeInsets.all(14),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 10),
+            itemCount: 15,
+            itemBuilder: (_, idx) {
+              final url = 'https://://mosabitshob.com/assets/frames/frame_' + (idx + 1).toString() + '.png';
+              return Container(
+                decoration: BoxDecoration(color: const Color(0xFF151528), borderRadius: BorderRadius.circular(14), border: Border.all(color: Colors.amber.withOpacity(0.4))),
+                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Image.network(url, width: 64, height: 64, errorBuilder: (_, __, ___) => const Icon(Icons.stars, color: Colors.amber, size: 42)),
+                  const SizedBox(height: 6),
+                  Text('Frame #' + (idx + 1).toString(), style: const TextStyle(color: Colors.white, fontSize: 12)),
+                ]),
+              );
+            },
+          ),
+        ))),
+      ),
       ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.sports_esports, color: Colors.purpleAccent), title: const Text('3D HTML5 & Casino Games Lobby', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => Html5GameLobbyPage(onBalanceChanged: _cb)))),
       ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.groups, color: Colors.lightBlueAccent), title: const Text('Agency & Host Center', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => AgencyCenterPage(onUpd: _cb)))),
       ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.support_agent, color: Colors.orangeAccent), title: const Text('Customer Support & Contact', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const ContactCenterPage()))),
