@@ -982,13 +982,14 @@ RoomSeatSyncService.connect(rId);
 class MeTabPage extends StatelessWidget {
   final VoidCallback? onUpd;
   const MeTabPage({super.key, this.onUpd});
+  void _cb() { if (onUpd != null) onUpd!(); }
   @override
   Widget build(BuildContext c) => Scaffold(
     backgroundColor: const Color(0xFF0A0A14),
     appBar: AppBar(
       backgroundColor: const Color(0xFF121224),
       title: const Text('My Profile & Wallet', style: TextStyle(color: Colors.white)),
-      actions: [IconButton(icon: const Icon(Icons.admin_panel_settings, color: Colors.amber), onPressed: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const SuperAdminPanel())))],
+      actions: [IconButton(icon: const Icon(Icons.admin_panel_settings, color: Colors.amber), onPressed: () => Navigator.push(c, MaterialPageRoute(builder: (_) => SuperAdminPanel(onUpd: _cb))))],
     ),
     body: ListView(padding: const EdgeInsets.all(16), children: [
       ListTile(
@@ -998,10 +999,10 @@ class MeTabPage extends StatelessWidget {
         subtitle: Text('Coins: ' + AppState.coins.toString(), style: const TextStyle(color: Colors.amber)),
       ),
       const SizedBox(height: 12),
-      ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.monetization_on, color: Colors.amber), title: const Text('Coin Store & ShegerPay / USDT', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const UsdtGlobalCashoutPage()))),
-      ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.card_giftcard, color: Colors.greenAccent), title: const Text('Daily Tasks & Invite (+500 Coins)', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const TaskCenterPage()))),
-      ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.sports_esports, color: Colors.purpleAccent), title: const Text('3D HTML5 & Casino Games Lobby', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const Html5GameLobbyPage()))),
-      ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.groups, color: Colors.lightBlueAccent), title: const Text('Agency & Host Center', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const AgencyCenterPage()))),
+      ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.monetization_on, color: Colors.amber), title: const Text('Coin Store & ShegerPay / USDT', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => UsdtGlobalCashoutPage(onUpdated: _cb)))),
+      ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.card_giftcard, color: Colors.greenAccent), title: const Text('Daily Tasks & Invite (+500 Coins)', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => TaskCenterPage(onUpd: _cb)))),
+      ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.sports_esports, color: Colors.purpleAccent), title: const Text('3D HTML5 & Casino Games Lobby', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => Html5GameLobbyPage(onBalanceChanged: _cb)))),
+      ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.groups, color: Colors.lightBlueAccent), title: const Text('Agency & Host Center', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => AgencyCenterPage(onUpd: _cb)))),
       ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.support_agent, color: Colors.orangeAccent), title: const Text('Customer Support & Contact', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const ContactCenterPage()))),
     ]),
   );
