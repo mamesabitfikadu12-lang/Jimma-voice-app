@@ -995,7 +995,7 @@ class MeTabPage extends StatelessWidget {
         tileColor: const Color(0xFF151528),
         leading: const CircleAvatar(backgroundColor: Colors.amber, child: Icon(Icons.person, color: Colors.black)),
         title: Text(AppState.userName, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-        subtitle: Text('ID: ${AppState.userId} | Coins: ${AppState.coins}', style: const TextStyle(color: Colors.amber)),
+        subtitle: Text('Coins: ' + AppState.coins.toString(), style: const TextStyle(color: Colors.amber)),
       ),
       const SizedBox(height: 12),
       ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.monetization_on, color: Colors.amber), title: const Text('Coin Store & ShegerPay / USDT', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const UsdtGlobalCashoutPage()))),
