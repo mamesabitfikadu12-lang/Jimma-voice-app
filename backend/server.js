@@ -262,7 +262,7 @@ async function verifyUsdtTrc20Transaction(txHash, expectedUsdt) {
   }
 }
 
-app.post('/api/verify-payment', async (req, res) => {
+app.post(['/api/verify-payment', '/api/payment/verify-shegerpay'], async (req, res) => {
   try {
     const body = req.body || {};
     const cleanRef = String(body.reference || '').trim().toUpperCase();
