@@ -16,8 +16,8 @@ jobs:
           java-version: 17
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: 3.24.0
-      - name: Refresh Android Gradle, Kotlin 1.9.24 & compileSdk 35 while keeping signing
+          flutter-version: 3.27.4
+      - name: Refresh Android Gradle & compileSdk 35 while keeping signing
         run: |
           cp -r android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml 2>/dev/null || true
           cp -r android/key.properties /tmp/key.properties 2>/dev/null || true
@@ -33,8 +33,6 @@ jobs:
           sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 35/g; s/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 35/g; s/compileSdk = 34/compileSdk = 35/g; s/compileSdkVersion 34/compileSdkVersion 35/g' android/app/build.gradle*
           sed -i 's/targetSdk = flutter.targetSdkVersion/targetSdk = 35/g; s/targetSdkVersion flutter.targetSdkVersion/targetSdkVersion 35/g; s/targetSdk = 34/targetSdk = 35/g; s/targetSdkVersion 34/targetSdkVersion 35/g' android/app/build.gradle*
           sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 21/g; s/minSdkVersion flutter.minSdkVersion/minSdkVersion 21/g' android/app/build.gradle*
-          sed -i 's/org\.jetbrains\.kotlin\.android" version "[0-9.]*"/org.jetbrains.kotlin.android" version "1.9.24"/g' android/settings.gradle*
-          sed -i "s/ext\.kotlin_version = '[0-9.]*'/ext.kotlin_version = '1.9.24'/g" android/build.gradle*
       - run: flutter pub get
       - run: flutter build appbundle --release
       - uses: softprops/action-gh-release@v2
