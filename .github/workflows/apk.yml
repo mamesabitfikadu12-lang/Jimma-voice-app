@@ -17,7 +17,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.27.4
-      - name: Refresh Android Gradle & compileSdk 35 while keeping signing
+      - name: Refresh Android Gradle, AGP 8.6.0 & compileSdk 35 while keeping signing
         run: |
           cp -r android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml 2>/dev/null || true
           cp -r android/key.properties /tmp/key.properties 2>/dev/null || true
@@ -33,6 +33,8 @@ jobs:
           sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 35/g; s/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 35/g; s/compileSdk = 34/compileSdk = 35/g; s/compileSdkVersion 34/compileSdkVersion 35/g' android/app/build.gradle*
           sed -i 's/targetSdk = flutter.targetSdkVersion/targetSdk = 35/g; s/targetSdkVersion flutter.targetSdkVersion/targetSdkVersion 35/g; s/targetSdk = 34/targetSdk = 35/g; s/targetSdkVersion 34/targetSdkVersion 35/g' android/app/build.gradle*
           sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 21/g; s/minSdkVersion flutter.minSdkVersion/minSdkVersion 21/g' android/app/build.gradle*
+          sed -i 's/com\.android\.application" version "[0-9.]*"/com.android.application" version "8.6.0"/g' android/settings.gradle*
+          sed -i 's/gradle-[0-9.]*-all\.zip/gradle-8.7-all.zip/g; s/gradle-[0-9.]*-bin\.zip/gradle-8.7-bin.zip/g' android/gradle/wrapper/gradle-wrapper.properties
       - run: flutter pub get
       - run: flutter build appbundle --release
       - uses: softprops/action-gh-release@v2
