@@ -67,17 +67,27 @@ jobs:
               print("SIGNED_WITH_VOICE_ET_RELEASE_JKS_IN:", f)
           PY
       - run: flutter pub get
+
+      - name: Build Flutter Web
+        working-directory: jimma_voice_app
+        run: |
+          flutter config --enable-web
+          flutter build web --release --base-href /app/
+          cd build/web && zip -r ../../../voice-chat-et-web.zip .
+
       - run: flutter build appbundle --release
       - uses: actions/upload-artifact@v4
         with:
           name: app-release-aab-v3.7.0
-          path: jimma_voice_app/build/app/outputs/bundle/release/app-release.aab
+          path: |
+            jimma_voice_app/build/app/outputs/bundle/release/app-release.aab
             voice-chat-et-web.zip
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v3.7.0
           name: Voice Chat ET v3.7.0 (Build 19)
-          files: jimma_voice_app/build/app/outputs/bundle/release/app-release.aab
+          files: |
+            jimma_voice_app/build/app/outputs/bundle/release/app-release.aab
             voice-chat-et-web.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
