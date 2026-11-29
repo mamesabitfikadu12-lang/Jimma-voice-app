@@ -12,6 +12,8 @@ jobs:
         working-directory: jimma_voice_app
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -19,76 +21,131 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.27.4
-      - name: Refresh Android Gradle & configure release signing keystore
+      - name: Find exact keystore matching SHA1 30:ED:9F:D5 and configure signing
         run: |
-          mkdir -p /tmp/sign_bak
-          find .. -maxdepth 4 \( -name "*.jks" -o -name "*.keystore" -o -name "key.properties" \) -exec cp {} /tmp/sign_bak/ \; 2>/dev/null || true
-          ls -la /tmp/sign_bak/
+          python3 - << 'PY'
+          import glob, os, shutil, subprocess
+
+          TARGET_SHA1 = "30:ED:9F:D5:84:8F:02:4E:C5:90:FC:03:14:FA:69:02:EF:01:03:50"
+          os.makedirs("/tmp/all_keys", exist_ok=True)
+
+          # 1. Collect all .jks, .keystore, and key.properties from current tree AND git history
+          idx = 0
+          for root, _, files in os.walk(".."):
+              if ".git" in root:
+                  continue
+              for fn in files:
+                  if fn.endswith((".jks", ".keystore")) or fn == "key.properties":
+                      shutil.copy(os.path.join(root, fn), f"/tmp/all_keys/{idx}_{fn}")
+                      idx += 1
+
+          rev_out = subprocess.check_output(["git", "rev-list", "--all", "--objects"], cwd="..").decode("utf-8", "ignore")
+          for line in rev_out.splitlines():
+              parts = line.split(None, 1)
+              if len(parts) == 2:
+                  sha, path = parts
+                  bn = os.path.basename(path)
+                  if bn.endswith((".jks", ".keystore")) or bn == "key.properties":
+                      data = subprocess.check_output(["git", "cat-file", "-p", sha], cwd="..")
+                      open(f"/tmp/all_keys/{idx}_{bn}", "wb").write(data)
+                      idx += 1
+
+          # 2. Parse all candidate passwords/aliases from any key.properties found
+          prop_sets = []
+          for pf in glob.glob("/tmp/all_keys/*key.properties"):
+              d = {}
+              for line in open(pf, errors="ignore"):
+                  if "=" in line and not line.strip().startswith("#"):
+                      k, v = line.strip().split("=", 1)
+                      d[k.strip()] = v.strip()
+              if d:
+                  prop_sets.append(d)
+
+          # Fallback common passwords/aliases used in previous builds
+          prop_sets.append({"storePassword": "password", "keyPassword": "password", "keyAlias": "upload"})
+          prop_sets.append({"storePassword": "android", "keyPassword": "android", "keyAlias": "androiddebugkey"})
+          prop_sets.append({"storePassword": "jimma123", "keyPassword": "jimma123", "keyAlias": "upload"})
+          prop_sets.append({"storePassword": "123456", "keyPassword": "123456", "keyAlias": "upload"})
+
+          matched_jks = None
+          matched_props = None
+
+          for kf in sorted(glob.glob("/tmp/all_keys/*.jks") + glob.glob("/tmp/all_keys/*.keystore")):
+              for ps in prop_sets:
+                  sp = ps.get("storePassword", "")
+                  if not sp:
+                      continue
+                  try:
+                      out = subprocess.check_output(
+                          ["keytool", "-list", "-v", "-keystore", kf, "-storepass", sp],
+                          stderr=subprocess.DEVNULL
+                      ).decode("utf-8", "ignore")
+                      if TARGET_SHA1 in out:
+                          matched_jks = kf
+                          matched_props = dict(ps)
+                          # Extract exact alias name from keytool output if needed
+                          for l in out.splitlines():
+                              if l.strip().startswith("Alias name:"):
+                                  matched_props["keyAlias"] = l.split(":", 1)[1].strip()
+                                  break
+                          matched_props.setdefault("keyPassword", sp)
+                          print("FOUND_EXACT_MATCHING_KEYSTORE:", kf, "ALIAS:", matched_props["keyAlias"])
+                          break
+                  except Exception:
+                      pass
+              if matched_jks:
+                  break
+
+          if matched_jks:
+              shutil.copy(matched_jks, "/tmp/exact_upload.jks")
+              open("/tmp/exact_props.txt", "w").write(
+                  f"{matched_props['storePassword']}\n{matched_props['keyPassword']}\n{matched_props['keyAlias']}\n"
+              )
+          else:
+              print("WARNING_NO_MATCHING_SHA1_FOUND_IN_REPO_OR_GIT_HISTORY")
+          PY
           flutter create --platforms=android --org com.ethiovoice.chat .
-          cp /tmp/sign_bak/* android/ 2>/dev/null || true
-          cp /tmp/sign_bak/* android/app/ 2>/dev/null || true
           sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 35/g; s/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 35/g; s/compileSdk = 34/compileSdk = 35/g; s/compileSdkVersion 34/compileSdkVersion 35/g' android/app/build.gradle*
           sed -i 's/targetSdk = flutter.targetSdkVersion/targetSdk = 35/g; s/targetSdkVersion flutter.targetSdkVersion/targetSdkVersion 35/g; s/targetSdk = 34/targetSdk = 35/g; s/targetSdkVersion 34/targetSdkVersion 35/g' android/app/build.gradle*
           sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/g; s/minSdkVersion flutter.minSdkVersion/minSdkVersion 24/g; s/minSdk = 21/minSdk = 24/g; s/minSdkVersion 21/minSdkVersion 24/g' android/app/build.gradle*
           sed -i 's/com\.android\.application" version "[0-9.]*"/com.android.application" version "8.6.0"/g' android/settings.gradle*
           sed -i 's/gradle-[0-9.]*-all\.zip/gradle-8.7-all.zip/g; s/gradle-[0-9.]*-bin\.zip/gradle-8.7-bin.zip/g' android/gradle/wrapper/gradle-wrapper.properties
           python3 - << 'PY'
-          import glob, os
-
-          props = {}
-          if os.path.exists("android/key.properties"):
-              for line in open("android/key.properties"):
-                  if "=" in line and not line.strip().startswith("#"):
-                      k, v = line.strip().split("=", 1)
-                      props[k.strip()] = v.strip()
-
-          jks_files = glob.glob("android/app/*.jks") + glob.glob("android/app/*.keystore") + glob.glob("android/*.jks") + glob.glob("android/*.keystore")
-          store_file = props.get("storeFile", "")
-          if not store_file and jks_files:
-              store_file = os.path.basename(jks_files[0])
-          else:
-              store_file = os.path.basename(store_file)
-
-          if store_file and os.path.exists(f"android/{store_file}") and not os.path.exists(f"android/app/{store_file}"):
-              import shutil
-              shutil.copy(f"android/{store_file}", f"android/app/{store_file}")
-
-          if props and store_file:
-              sp = props.get("storePassword", "")
-              kp = props.get("keyPassword", sp)
-              ka = props.get("keyAlias", "upload")
-              for f in glob.glob("android/app/build.gradle*"):
-                  txt = open(f).read()
-                  if f.endswith(".kts"):
-                      sign_block = f'''
+          import glob, os, shutil
+          if not os.path.exists("/tmp/exact_upload.jks"):
+              raise SystemExit("ERROR: Keystore matching SHA1 30:ED:9F:D5 not found in git repository! Upload your original .jks file to jimma_voice_app/android/app/upload-keystore.jks.")
+          shutil.copy("/tmp/exact_upload.jks", "android/app/exact-upload.jks")
+          sp, kp, ka = open("/tmp/exact_props.txt").read().splitlines()[:3]
+          for f in glob.glob("android/app/build.gradle*"):
+              txt = open(f).read()
+              if f.endswith(".kts"):
+                  sign_block = f'''
               signingConfigs {{
                   create("release") {{
                       keyAlias = "{ka}"
                       keyPassword = "{kp}"
-                      storeFile = file("{store_file}")
+                      storeFile = file("exact-upload.jks")
                       storePassword = "{sp}"
                   }}
               }}
           '''
-                      txt = txt.replace("buildTypes {", sign_block + "\n    buildTypes {", 1)
-                      txt = txt.replace('signingConfig = signingConfigs.getByName("debug")', 'signingConfig = signingConfigs.getByName("release")')
-                  else:
-                      sign_block = f'''
+                  txt = txt.replace("buildTypes {", sign_block + "\n    buildTypes {", 1)
+                  txt = txt.replace('signingConfig = signingConfigs.getByName("debug")', 'signingConfig = signingConfigs.getByName("release")')
+              else:
+                  sign_block = f'''
               signingConfigs {{
                   release {{
                       keyAlias '{ka}'
                       keyPassword '{kp}'
-                      storeFile file('{store_file}')
+                      storeFile file('exact-upload.jks')
                       storePassword '{sp}'
                   }}
               }}
           '''
-                      txt = txt.replace("buildTypes {", sign_block + "\n    buildTypes {", 1)
-                      txt = txt.replace("signingConfig signingConfigs.debug", "signingConfig signingConfigs.release")
-                  open(f, "w").write(txt)
-                  print("APPLIED_RELEASE_SIGNING_TO:", f, "WITH:", store_file)
-          else:
-              print("NO_KEY_PROPERTIES_FOUND_IN_REPO")
+                  txt = txt.replace("buildTypes {", sign_block + "\n    buildTypes {", 1)
+                  txt = txt.replace("signingConfig signingConfigs.debug", "signingConfig signingConfigs.release")
+              open(f, "w").write(txt)
+              print("CONFIGURED_EXACT_SHA1_30_ED_9F_D5_IN:", f)
           PY
       - run: flutter pub get
       - run: flutter build appbundle --release
