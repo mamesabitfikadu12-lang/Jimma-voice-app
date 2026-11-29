@@ -977,3 +977,14 @@ RoomSeatSyncService.connect(rId);
   }
 }
 
+
+
+class MeTabPage extends StatelessWidget {
+  final VoidCallback? onUpd;
+  const MeTabPage({super.key, this.onUpd});
+  @override
+  Widget build(BuildContext context) => const Scaffold(
+    backgroundColor: Color(0xFF0A0A14),
+    body: Center(child: Text("Profile", style: TextStyle(color: Colors.white))),
+  );
+}

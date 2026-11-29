@@ -172,9 +172,7 @@ class _GamesLobbyPageState extends State<GamesLobbyPage> {
                                       ],
                                     ),
                                   ),
-                                  Positioned.fill(
-                                    Image.network('https://mosabitshob.com\${Uri.encodeComponent(g['name'] as String, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.sports_esports, color: Colors.amber)),
-                                  ),
+                                  Positioned.fill(child: Image.network('https://mosabitshob.com' + Uri.encodeComponent(g['name'].toString()), fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.sports_esports, color: Colors.amber))),
                                   Positioned(bottom: 4, left: 6, child: Text(g['sub'] as String, style: const TextStyle(fontSize: 16))),
                                   Positioned(
                                     top: 7,
