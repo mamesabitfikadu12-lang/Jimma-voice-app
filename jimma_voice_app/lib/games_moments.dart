@@ -131,7 +131,7 @@ class _GamesLobbyPageState extends State<GamesLobbyPage> {
                                     decoration: BoxDecoration(
                                       gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(g['c1'] as int), Color(g['c2'] as int), Color(g['c3'] as int)]),
                                       borderRadius: BorderRadius.circular(16),
-                                      border: Border.all(color: Colors.amberAccent.withValues(alpha: 0.7), width: 1.5),
+                                      border: Border.all(color: Colors.amberAccent.withOpacity(0.7), width: 1.5),
                                     ),
                                   ),
                                   Positioned.fill(child: CustomPaint(painter: _Sunburst3DPainter())),
@@ -152,8 +152,8 @@ class _GamesLobbyPageState extends State<GamesLobbyPage> {
                                           padding: const EdgeInsets.all(6),
                                           decoration: BoxDecoration(
                                             shape: BoxShape.circle,
-                                            gradient: RadialGradient(colors: [Colors.white.withValues(alpha: 0.45), Colors.transparent]),
-                                            boxShadow: [BoxShadow(color: Colors.amber.withValues(alpha: 0.65), blurRadius: 14, spreadRadius: 1)],
+                                            gradient: RadialGradient(colors: [Colors.white.withOpacity(0.45), Colors.transparent]),
+                                            boxShadow: [BoxShadow(color: Colors.amber.withOpacity(0.65), blurRadius: 14, spreadRadius: 1)],
                                           ),
                                           child: Text(g['em'] as String, style: const TextStyle(fontSize: 38, shadows: [Shadow(color: Colors.black87, blurRadius: 8, offset: Offset(0, 3))])),
                                         ),
@@ -173,11 +173,7 @@ class _GamesLobbyPageState extends State<GamesLobbyPage> {
                                     ),
                                   ),
                                   Positioned.fill(
-                                    child: Image.network(
-                                      'https://mosabitshob.com\${Uri.encodeComponent(g['name'] as String)}.png',
-                                      fit: BoxFit.cover,
-                                      errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-                                    ),
+                                    Image.network('https://mosabitshob.com\${Uri.encodeComponent(g['name'] as String, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.sports_esports, color: Colors.amber)),
                                   ),
                                   Positioned(bottom: 4, left: 6, child: Text(g['sub'] as String, style: const TextStyle(fontSize: 16))),
                                   Positioned(
@@ -378,4 +374,19 @@ class _MomentsTabState extends State<MomentsTab> {
       ),
     );
   }
+}
+
+
+class _Sunburst3DPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final paint = Paint()..color = const Color(0x22FFD54F)..style = PaintingStyle.fill;
+    for (int i = 0; i < 12; i++) {
+      final start = (i * 30) * 3.14159265 / 180;
+      canvas.drawArc(Rect.fromCircle(center: center, radius: size.width * 0.7), start, 0.25, true, paint);
+    }
+  }
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
