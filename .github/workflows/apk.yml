@@ -17,10 +17,10 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.24.0
-      - name: Refresh Android Gradle structure while keeping signing & lib
+      - name: Refresh Android Gradle structure & set compileSdk 35 while keeping signing
         run: |
-          cp -r android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml || true
-          cp -r android/key.properties /tmp/key.properties || true
+          cp -r android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml 2>/dev/null || true
+          cp -r android/key.properties /tmp/key.properties 2>/dev/null || true
           cp -r android/*.jks /tmp/ 2>/dev/null || true
           cp -r android/app/*.jks /tmp/ 2>/dev/null || true
           cp -r android/app/build.gradle* /tmp/ 2>/dev/null || true
@@ -30,6 +30,16 @@ jobs:
           cp /tmp/*.jks android/ 2>/dev/null || true
           cp /tmp/*.jks android/app/ 2>/dev/null || true
           cp /tmp/build.gradle* android/app/ 2>/dev/null || true
+          python3 -c "
+          import glob, re
+          for f in glob.glob("android/app/build.gradle*"):
+              txt = open(f).read()
+              txt = re.sub(r"compileSdk\s*=?\s*(?:flutter\.compileSdkVersion|\d+)", "compileSdk = 35", txt)
+              txt = re.sub(r"targetSdk\s*=?\s*(?:flutter\.targetSdkVersion|\d+)", "targetSdk = 35", txt)
+              txt = re.sub(r"minSdk\s*=?\s*(?:flutter\.minSdkVersion|\d+)", "minSdk = 21", txt)
+              open(f, "w").write(txt)
+              print("PATCHED:", f)
+          "
       - run: flutter pub get
       - run: flutter build appbundle --release
       - uses: softprops/action-gh-release@v2
