@@ -17,7 +17,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.24.0
-      - name: Refresh Android Gradle structure & set compileSdk 35 while keeping signing
+      - name: Refresh Android Gradle, Kotlin 1.9.24 & compileSdk 35 while keeping signing
         run: |
           cp -r android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml 2>/dev/null || true
           cp -r android/key.properties /tmp/key.properties 2>/dev/null || true
@@ -38,7 +38,12 @@ jobs:
               txt = re.sub(r"targetSdk\s*=?\s*(?:flutter\.targetSdkVersion|\d+)", "targetSdk = 35", txt)
               txt = re.sub(r"minSdk\s*=?\s*(?:flutter\.minSdkVersion|\d+)", "minSdk = 21", txt)
               open(f, "w").write(txt)
-              print("PATCHED:", f)
+          for f in glob.glob("android/settings.gradle*") + glob.glob("android/build.gradle*"):
+              txt = open(f).read()
+              txt = re.sub(r"(org\.jetbrains\.kotlin\.android["']\s*version\s*["'])[0-9.]+(["'])", r"\g<1>1.9.24\g<2>", txt)
+              txt = re.sub(r"(ext\.kotlin_version\s*=\s*["'])[0-9.]+(["'])", r"\g<1>1.9.24\g<2>", txt)
+              open(f, "w").write(txt)
+          print("PATCHED_KOTLIN_AND_SDK_OK")
           "
       - run: flutter pub get
       - run: flutter build appbundle --release
