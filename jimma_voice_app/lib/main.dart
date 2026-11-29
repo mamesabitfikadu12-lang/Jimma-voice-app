@@ -983,19 +983,46 @@ class MeTabPage extends StatelessWidget {
   final VoidCallback? onUpd;
   const MeTabPage({super.key, this.onUpd});
   @override
-  Widget build(BuildContext context) => const Scaffold(
-    backgroundColor: Color(0xFF0A0A14),
-    body: Center(child: Text("Profile", style: TextStyle(color: Colors.white))),
+  Widget build(BuildContext c) => Scaffold(
+    backgroundColor: const Color(0xFF0A0A14),
+    appBar: AppBar(
+      backgroundColor: const Color(0xFF121224),
+      title: const Text('My Profile & Wallet', style: TextStyle(color: Colors.white)),
+      actions: [IconButton(icon: const Icon(Icons.admin_panel_settings, color: Colors.amber), onPressed: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const SuperAdminPanel())))],
+    ),
+    body: ListView(padding: const EdgeInsets.all(16), children: [
+      ListTile(
+        tileColor: const Color(0xFF151528),
+        leading: const CircleAvatar(backgroundColor: Colors.amber, child: Icon(Icons.person, color: Colors.black)),
+        title: Text(AppState.userName, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        subtitle: Text('ID: ${AppState.userId} | Coins: ${AppState.coins}', style: const TextStyle(color: Colors.amber)),
+      ),
+      const SizedBox(height: 12),
+      ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.monetization_on, color: Colors.amber), title: const Text('Coin Store & ShegerPay / USDT', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const UsdtGlobalCashoutPage()))),
+      ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.card_giftcard, color: Colors.greenAccent), title: const Text('Daily Tasks & Invite (+500 Coins)', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const TaskCenterPage()))),
+      ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.sports_esports, color: Colors.purpleAccent), title: const Text('3D HTML5 & Casino Games Lobby', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const Html5GameLobbyPage()))),
+      ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.groups, color: Colors.lightBlueAccent), title: const Text('Agency & Host Center', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const AgencyCenterPage()))),
+      ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.support_agent, color: Colors.orangeAccent), title: const Text('Customer Support & Contact', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const ContactCenterPage()))),
+    ]),
   );
 }
-
-
 class MessagesTab extends StatelessWidget {
   final VoidCallback? onUpd;
   const MessagesTab({super.key, this.onUpd});
   @override
-  Widget build(BuildContext context) => const Scaffold(
-    backgroundColor: Color(0xFF0A0A14),
-    body: Center(child: Text("Messages", style: TextStyle(color: Colors.white))),
+  Widget build(BuildContext c) => Scaffold(
+    backgroundColor: const Color(0xFF0A0A14),
+    appBar: AppBar(backgroundColor: const Color(0xFF121224), title: const Text('Messages & Notifications', style: TextStyle(color: Colors.white))),
+    body: ListView.builder(
+      padding: const EdgeInsets.all(12),
+      itemCount: AppState.chatMessages.length,
+      itemBuilder: (_, k) {
+        final m = AppState.chatMessages[k];
+        return Card(color: const Color(0xFF151528), child: ListTile(
+          title: Text(m['sender'] ?? 'Voice Chat ET', style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold)),
+          subtitle: Text(m['content'] ?? '', style: const TextStyle(color: Colors.white)),
+        ));
+      },
+    ),
   );
 }
