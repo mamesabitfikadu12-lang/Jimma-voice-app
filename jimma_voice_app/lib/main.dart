@@ -988,3 +988,14 @@ class MeTabPage extends StatelessWidget {
     body: Center(child: Text("Profile", style: TextStyle(color: Colors.white))),
   );
 }
+
+
+class MessagesTab extends StatelessWidget {
+  final VoidCallback? onUpd;
+  const MessagesTab({super.key, this.onUpd});
+  @override
+  Widget build(BuildContext context) => const Scaffold(
+    backgroundColor: Color(0xFF0A0A14),
+    body: Center(child: Text("Messages", style: TextStyle(color: Colors.white))),
+  );
+}
