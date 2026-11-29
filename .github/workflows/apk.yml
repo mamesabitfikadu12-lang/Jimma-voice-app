@@ -72,7 +72,7 @@ jobs:
         working-directory: jimma_voice_app
         run: |
           flutter config --enable-web
-          flutter build web --release --base-href /app/
+          flutter create --platforms=web . && flutter build web --release --base-href /app/
           cd build/web && zip -r ../../../voice-chat-et-web.zip .
 
       - run: flutter build appbundle --release
