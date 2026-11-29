@@ -30,21 +30,11 @@ jobs:
           cp /tmp/*.jks android/ 2>/dev/null || true
           cp /tmp/*.jks android/app/ 2>/dev/null || true
           cp /tmp/build.gradle* android/app/ 2>/dev/null || true
-          python3 -c "
-          import glob, re
-          for f in glob.glob("android/app/build.gradle*"):
-              txt = open(f).read()
-              txt = re.sub(r"compileSdk\s*=?\s*(?:flutter\.compileSdkVersion|\d+)", "compileSdk = 35", txt)
-              txt = re.sub(r"targetSdk\s*=?\s*(?:flutter\.targetSdkVersion|\d+)", "targetSdk = 35", txt)
-              txt = re.sub(r"minSdk\s*=?\s*(?:flutter\.minSdkVersion|\d+)", "minSdk = 21", txt)
-              open(f, "w").write(txt)
-          for f in glob.glob("android/settings.gradle*") + glob.glob("android/build.gradle*"):
-              txt = open(f).read()
-              txt = re.sub(r"(org\.jetbrains\.kotlin\.android["']\s*version\s*["'])[0-9.]+(["'])", r"\g<1>1.9.24\g<2>", txt)
-              txt = re.sub(r"(ext\.kotlin_version\s*=\s*["'])[0-9.]+(["'])", r"\g<1>1.9.24\g<2>", txt)
-              open(f, "w").write(txt)
-          print("PATCHED_KOTLIN_AND_SDK_OK")
-          "
+          sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 35/g; s/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 35/g; s/compileSdk = 34/compileSdk = 35/g; s/compileSdkVersion 34/compileSdkVersion 35/g' android/app/build.gradle*
+          sed -i 's/targetSdk = flutter.targetSdkVersion/targetSdk = 35/g; s/targetSdkVersion flutter.targetSdkVersion/targetSdkVersion 35/g; s/targetSdk = 34/targetSdk = 35/g; s/targetSdkVersion 34/targetSdkVersion 35/g' android/app/build.gradle*
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 21/g; s/minSdkVersion flutter.minSdkVersion/minSdkVersion 21/g' android/app/build.gradle*
+          sed -i 's/org\.jetbrains\.kotlin\.android" version "[0-9.]*"/org.jetbrains.kotlin.android" version "1.9.24"/g' android/settings.gradle*
+          sed -i "s/ext\.kotlin_version = '[0-9.]*'/ext.kotlin_version = '1.9.24'/g" android/build.gradle*
       - run: flutter pub get
       - run: flutter build appbundle --release
       - uses: softprops/action-gh-release@v2
