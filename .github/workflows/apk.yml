@@ -72,10 +72,12 @@ jobs:
         with:
           name: app-release-aab-v3.7.0
           path: jimma_voice_app/build/app/outputs/bundle/release/app-release.aab
+            voice-chat-et-web.zip
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v3.7.0
           name: Voice Chat ET v3.7.0 (Build 19)
           files: jimma_voice_app/build/app/outputs/bundle/release/app-release.aab
+            voice-chat-et-web.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
