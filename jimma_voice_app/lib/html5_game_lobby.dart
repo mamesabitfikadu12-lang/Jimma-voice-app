@@ -16,7 +16,7 @@ class _Html5GameLobbyPageState extends State<Html5GameLobbyPage> {
   final Random _rng = Random();
 
   final List<Map<String, dynamic>> _games = <Map<String, dynamic>>[
-    <String, dynamic>{'title': 'Ocean Hunt', 'cat': 'Fishing', 'tag': 'HOT', 'c1': 0xFF8E24AA, 'c2': 0xFF311B92, 'icon': Icons.tsunami},
+    <String, dynamic>{'title': 'Space Slots', 'cat': 'Fishing', 'tag': 'HOT', 'c1': 0xFF8E24AA, 'c2': 0xFF311B92, 'icon': Icons.tsunami},
     <String, dynamic>{'title': 'Jungle Hunt', 'cat': 'Hot', 'tag': 'HOT', 'c1': 0xFF43A047, 'c2': 0xFF1B5E20, 'icon': Icons.forest},
     <String, dynamic>{'title': 'Royal Battle', 'cat': 'Multi Player', 'tag': 'HOT', 'c1': 0xFFE53935, 'c2': 0xFF880E4F, 'icon': Icons.emoji_events},
     <String, dynamic>{'title': 'Ocean Hunt II', 'cat': 'Fishing', 'tag': 'NEW', 'c1': 0xFF1E88E5, 'c2': 0xFF0D47A1, 'icon': Icons.waves},
@@ -24,7 +24,7 @@ class _Html5GameLobbyPageState extends State<Html5GameLobbyPage> {
     <String, dynamic>{'title': 'Garo Gems III', 'cat': 'Slot', 'tag': 'NEW', 'c1': 0xFFFFB300, 'c2': 0xFFE65100, 'icon': Icons.diamond},
     <String, dynamic>{'title': 'Garo Gems II', 'cat': 'Slot', 'tag': 'HOT', 'c1': 0xFFFB8C00, 'c2': 0xFFBF360C, 'icon': Icons.auto_awesome},
     <String, dynamic>{'title': 'Garo Gems I', 'cat': 'Slot', 'tag': 'HOT', 'c1': 0xFFF4511E, 'c2': 0xFF8E0000, 'icon': Icons.stars},
-    <String, dynamic>{'title': 'Fruit Party', 'cat': 'Slot', 'tag': 'HOT', 'c1': 0xFF7CB342, 'c2': 0xFF2E7D32, 'icon': Icons.local_florist},
+    <String, dynamic>{'title': 'VIP Blackjack', 'cat': 'Slot', 'tag': 'HOT', 'c1': 0xFF7CB342, 'c2': 0xFF2E7D32, 'icon': Icons.local_florist},
     <String, dynamic>{'title': 'Fishing Tycoon', 'cat': 'Fishing', 'tag': 'HOT', 'c1': 0xFF039BE5, 'c2': 0xFF01579B, 'icon': Icons.sailing},
     <String, dynamic>{'title': 'The Monkey King', 'cat': 'Slot', 'tag': 'HOT', 'c1': 0xFFD32F2F, 'c2': 0xFF4A0007, 'icon': Icons.whatshot},
     <String, dynamic>{'title': 'Blaze Of Fortune', 'cat': 'Latest', 'tag': 'NEW', 'c1': 0xFFFFA000, 'c2': 0xFF6D4C41, 'icon': Icons.local_fire_department},
@@ -43,11 +43,11 @@ class _Html5GameLobbyPageState extends State<Html5GameLobbyPage> {
     <String, dynamic>{'title': 'CosmoX', 'cat': 'Latest', 'tag': 'NEW', 'c1': 0xFF1565C0, 'c2': 0xFF000051, 'icon': Icons.rocket_launch},
     <String, dynamic>{'title': 'Kraken III', 'cat': 'Fishing', 'tag': 'HOT', 'c1': 0xFF00695C, 'c2': 0xFF00251A, 'icon': Icons.water},
     <String, dynamic>{'title': 'Fishing Star', 'cat': 'Fishing', 'tag': 'HOT', 'c1': 0xFF0277BD, 'c2': 0xFF002F6C, 'icon': Icons.anchor},
-    <String, dynamic>{'title': 'Teen Patti', 'cat': 'Multi Player', 'tag': 'HOT', 'c1': 0xFF00897B, 'c2': 0xFF004D40, 'icon': Icons.style},
+    <String, dynamic>{'title': 'Stairway to Wealth', 'cat': 'Multi Player', 'tag': 'HOT', 'c1': 0xFF00897B, 'c2': 0xFF004D40, 'icon': Icons.style},
     <String, dynamic>{'title': 'Magic Slot', 'cat': 'Slot', 'tag': 'HOT', 'c1': 0xFF4527A0, 'c2': 0xFF12005E, 'icon': Icons.flare},
     <String, dynamic>{'title': 'Crazy Gems', 'cat': 'Slot', 'tag': 'HOT', 'c1': 0xFFD84315, 'c2': 0xFF4E342E, 'icon': Icons.hexagon},
     <String, dynamic>{'title': 'Sphinx Legend', 'cat': 'Slot', 'tag': 'HOT', 'c1': 0xFFEF6C00, 'c2': 0xFF4E342E, 'icon': Icons.temple_hindu},
-    <String, dynamic>{'title': 'Ludo King', 'cat': 'Multi Player', 'tag': 'HOT', 'c1': 0xFF1976D2, 'c2': 0xFF0D47A1, 'icon': Icons.casino},
+    <String, dynamic>{'title': 'Rock Paper Scissors', 'cat': 'Multi Player', 'tag': 'HOT', 'c1': 0xFF1976D2, 'c2': 0xFF0D47A1, 'icon': Icons.casino},
     <String, dynamic>{'title': 'Roulette', 'cat': 'Multi Player', 'tag': 'HOT', 'c1': 0xFF388E3C, 'c2': 0xFF1B5E20, 'icon': Icons.motion_photos_on},
     <String, dynamic>{'title': 'Mahjong Ways', 'cat': 'Slot', 'tag': 'HOT', 'c1': 0xFF9E9D24, 'c2': 0xFF33691E, 'icon': Icons.grid_on},
     <String, dynamic>{'title': 'Bounty Football', 'cat': 'Multi Player', 'tag': 'NEW', 'c1': 0xFF2E7D32, 'c2': 0xFF003300, 'icon': Icons.sports_soccer},

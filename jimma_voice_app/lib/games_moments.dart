@@ -16,7 +16,7 @@ class _GamesLobbyPageState extends State<GamesLobbyPage> {
   bool _claimed = false;
 
   static const List<Map<String, dynamic>> _games = [
-    {'name': 'Ocean Hunt', 'cat': 'Fishing', 'tag': 'HOT', 'c1': 0xFF9333EA, 'c2': 0xFFF59E0B, 'c3': 0xFF3B82F6, 'em': '🐙', 'sub': '🎰'},
+    {'name': 'Space Slots', 'cat': 'Fishing', 'tag': 'HOT', 'c1': 0xFF9333EA, 'c2': 0xFFF59E0B, 'c3': 0xFF3B82F6, 'em': '🐙', 'sub': '🎰'},
     {'name': 'Jungle Hunt', 'cat': 'Fishing', 'tag': 'HOT', 'c1': 0xFF15803D, 'c2': 0xFFEA580C, 'c3': 0xFFFACC15, 'em': '🦍', 'sub': '🌴'},
     {'name': 'Royal Battle', 'cat': 'Multi Player', 'tag': 'HOT', 'c1': 0xFFBE185D, 'c2': 0xFFFACC15, 'c3': 0xFF7E22CE, 'em': '🏆', 'sub': '♠️'},
     {'name': 'Ocean Hunt II', 'cat': 'Fishing', 'tag': 'NEW', 'c1': 0xFF7E22CE, 'c2': 0xFFEC4899, 'c3': 0xFF38BDF8, 'em': '🧜‍♀️', 'sub': '💎'},
@@ -24,7 +24,7 @@ class _GamesLobbyPageState extends State<GamesLobbyPage> {
     {'name': 'Garo Gems III', 'cat': 'Slot', 'tag': 'NEW', 'c1': 0xFFB45309, 'c2': 0xFFFACC15, 'c3': 0xFF78350F, 'em': '👑', 'sub': '💎'},
     {'name': 'GaroGemsII', 'cat': 'Slot', 'tag': 'HOT', 'c1': 0xFFD97706, 'c2': 0xFFDC2626, 'c3': 0xFFFDE047, 'em': '🗿', 'sub': '💰'},
     {'name': 'Garo Gems I', 'cat': 'Slot', 'tag': 'HOT', 'c1': 0xFF92400E, 'c2': 0xFFF59E0B, 'c3': 0xFFFEF08A, 'em': '🦁', 'sub': '✨'},
-    {'name': 'Fruit Party', 'cat': 'Slot', 'tag': 'HOT', 'c1': 0xFF2563EB, 'c2': 0xFFEF4444, 'c3': 0xFF22C55E, 'em': '🍓', 'sub': '🍊'},
+    {'name': 'VIP Blackjack', 'cat': 'Slot', 'tag': 'HOT', 'c1': 0xFF2563EB, 'c2': 0xFFEF4444, 'c3': 0xFF22C55E, 'em': '🍓', 'sub': '🍊'},
     {'name': 'Bonanza Banana', 'cat': 'Slot', 'tag': 'NEW', 'c1': 0xFF15803D, 'c2': 0xFFEAB308, 'c3': 0xFF4ADE80, 'em': '🐵', 'sub': '🍌'},
     {'name': 'Fishing Tycoon', 'cat': 'Fishing', 'tag': 'HOT', 'c1': 0xFF0284C7, 'c2': 0xFFF59E0B, 'c3': 0xFF38BDF8, 'em': '🦈', 'sub': '🔫'},
     {'name': 'The Monkey King', 'cat': 'Slot', 'tag': 'HOT', 'c1': 0xFFB91C1C, 'c2': 0xFFFACC15, 'c3': 0xFFF97316, 'em': '🐵', 'sub': '🔥'},
@@ -35,11 +35,11 @@ class _GamesLobbyPageState extends State<GamesLobbyPage> {
     {'name': 'Gems Sky', 'cat': 'Slot', 'tag': 'HOT', 'c1': 0xFF9333EA, 'c2': 0xFFF472B6, 'c3': 0xFFFDE047, 'em': '👑', 'sub': '💎'},
     {'name': 'Scratch Boxing', 'cat': 'Multi Player', 'tag': 'NEW', 'c1': 0xFF7F1D1D, 'c2': 0xFFEF4444, 'c3': 0xFFF59E0B, 'em': '🥊', 'sub': '🔥'},
     {'name': 'Money Coming', 'cat': 'Slot', 'tag': 'NEW', 'c1': 0xFF1E3A8A, 'c2': 0xFF22C55E, 'c3': 0xFFFACC15, 'em': '💵', 'sub': '💲'},
-    {'name': 'Lucky77Pro', 'cat': 'Slot', 'tag': 'PRO', 'c1': 0xFF7E22CE, 'c2': 0xFFEF4444, 'c3': 0xFFFACC15, 'em': '7️⃣', 'sub': '🍒'},
+    {'name': 'Stairway to Wealth', 'cat': 'Slot', 'tag': 'PRO', 'c1': 0xFF7E22CE, 'c2': 0xFFEF4444, 'c3': 0xFFFACC15, 'em': '7️⃣', 'sub': '🍒'},
     {'name': 'Crazy 777', 'cat': 'Slot', 'tag': 'HOT', 'c1': 0xFFBE123C, 'c2': 0xFFF43F5E, 'c3': 0xFFFDE047, 'em': '7️⃣', 'sub': '💥'},
     {'name': 'Fortune Tiger', 'cat': 'Slot', 'tag': 'HOT', 'c1': 0xFFB91C1C, 'c2': 0xFFF97316, 'c3': 0xFFFACC15, 'em': '🐯', 'sub': '🪙'},
     {'name': 'Roulette', 'cat': 'Multi Player', 'tag': 'HOT', 'c1': 0xFF14532D, 'c2': 0xFFD97706, 'c3': 0xFFDC2626, 'em': '🎡', 'sub': '🎯'},
-    {'name': 'Star Fighter', 'cat': 'Multi Player', 'tag': 'HOT', 'c1': 0xFF1E1B4B, 'c2': 0xFFF97316, 'c3': 0xFF38BDF8, 'em': '✈️', 'sub': '🚀'},
+    {'name': 'Jungle Delight', 'cat': 'Multi Player', 'tag': 'HOT', 'c1': 0xFF1E1B4B, 'c2': 0xFFF97316, 'c3': 0xFF38BDF8, 'em': '✈️', 'sub': '🚀'},
     {'name': 'Mahjong', 'cat': 'Slot', 'tag': 'HOT', 'c1': 0xFF065F46, 'c2': 0xFFF59E0B, 'c3': 0xFF10B981, 'em': '🀄', 'sub': '🧧'},
     {'name': 'Royal Fishing', 'cat': 'Fishing', 'tag': 'HOT', 'c1': 0xFF0369A1, 'c2': 0xFFFACC15, 'c3': 0xFF2DD4BF, 'em': '🐡', 'sub': '👑'},
     {'name': 'Kraken III', 'cat': 'Fishing', 'tag': 'HOT', 'c1': 0xFF581C87, 'c2': 0xFFEC4899, 'c3': 0xFF3B82F6, 'em': '🐙', 'sub': '🌊'},
