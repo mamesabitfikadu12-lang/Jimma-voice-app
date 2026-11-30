@@ -957,7 +957,7 @@ RoomSeatSyncService.connect(rId);
                 ),
                 IconButton(
                   icon: const Icon(Icons.sports_esports, color: Color(0xFFF5B942), size: 22),
-                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => Html5GameLobbyPage(onBalanceChanged: () => setState(() {})))),
+                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => GameArena(onBalanceChanged: () => setState(() {})))),
 
                 ),
                 IconButton(
