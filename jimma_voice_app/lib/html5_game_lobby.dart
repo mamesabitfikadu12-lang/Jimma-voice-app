@@ -53,7 +53,7 @@ class Html5GameLobbyPage extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Image.network(
-                    'https://mosabitshob.com' + (69 + (i % 15)).toString() + '_' + (39 + (i % 10)).toString() + '.png',
+                    'assets/games/' + (69 + (i % 15)).toString() + '_' + (39 + (i % 10)).toString() + '.png',
                     width: 46,
                     height: 46,
                     errorBuilder: (_, __, ___) => const Icon(Icons.casino, color: Color(0xFFF5B942), size: 42),
@@ -93,7 +93,8 @@ class _GameWebScreenState extends State<_GameWebScreen> {
     super.initState();
     _ctrl = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..loadRequest(Uri.parse(widget.url));
+      ;
+    if (widget.url.startsWith("assets/")) { _ctrl.loadFlutterAsset(widget.url + "index.html"); } else { _ctrl.loadRequest(Uri.parse(widget.url)); }
   }
 
   @override
