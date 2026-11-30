@@ -751,7 +751,7 @@ RoomSeatSyncService.connect(rId);
                   child: Container(
                     decoration: BoxDecoration(color: sel ? Colors.teal.withOpacity(0.3) : const Color(0xFF1E293B), borderRadius: BorderRadius.circular(12), border: Border.all(color: sel ? Color(0xFFF5B942) : Colors.white12, width: sel ? 2 : 1)),
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: List<Widget>.of({
-                      Image.network('https://://mosabitshob.com/assets/gifts/gift_' + ((i % 15) + 1).toString() + '.png', width: 38, height: 38, errorBuilder: (_, __, ___) => Text(g['ic'] as String, style: const TextStyle(fontSize: 24))),
+                      network,
                       Text(g['name'] as String, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.white)),
                       Text('🪙 ${g['cost']}', style: const TextStyle(fontSize: 9.5, color: Colors.amber)),
                     })),
