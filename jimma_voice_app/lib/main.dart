@@ -1012,7 +1012,7 @@ class MeTabPage extends StatelessWidget {
               return Container(
                 decoration: BoxDecoration(color: const Color(0xFF141422), borderRadius: BorderRadius.circular(14), border: Border.all(color: Colors.amber.withOpacity(0.4))),
                 child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Image.network(url, width: 64, height: 64, errorBuilder: (_, __, ___) => const Icon(Icons.stars, color: Colors.amber, size: 42)),
+                  Image.asset(url, width: 64, height: 64, errorBuilder: (_, __, ___) => const Icon(Icons.stars, color: Colors.amber, size: 42)),
                   const SizedBox(height: 6),
                   Text('Frame #' + (idx + 1).toString(), style: const TextStyle(color: Colors.white, fontSize: 12)),
                 ]),
