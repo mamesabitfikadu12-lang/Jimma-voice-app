@@ -5,18 +5,18 @@ class Html5GameLobbyPage extends StatelessWidget {
   const Html5GameLobbyPage({super.key});
 
   static final List<Map<String, String>> _games = [
-    {'name': 'Daily Lucky Spin Wheel', 'tag': 'NEW • BONUS', 'url': 'https://://mosabitshob.comspin_wheel/'},
-    {'name': 'Astrodice 3D', 'tag': '3D CASINO', 'url': 'https://://mosabitshob.comCASINO_BUNDLE/Astrodice_3D/'},
-    {'name': 'Balloon Crash', 'tag': 'HOT • MULTIPLIER', 'url': 'https://://mosabitshob.comCASINO_BUNDLE/Balloon-Crash/'},
-    {'name': 'Chicken Road', 'tag': 'POPULAR', 'url': 'https://://mosabitshob.comCASINO_BUNDLE/Chicken-Road/'},
-    {'name': 'Money Wheel', 'tag': 'VIP SPIN', 'url': 'https://://mosabitshob.comCASINO_BUNDLE/Money-Wheel/'},
-    {'name': 'Orbit Crash', 'tag': '3D SPACE', 'url': 'https://://mosabitshob.comCASINO_BUNDLE/Orbit-Crash/'},
-    {'name': 'Golden Plinko', 'tag': 'INSTANT WIN', 'url': 'https://://mosabitshob.comCASINO_BUNDLE/plinko/'},
-    {'name': 'Mini Roulette', 'tag': 'CLASSIC', 'url': 'https://://mosabitshob.comCASINO_BUNDLE/mini-rullet/'},
-    {'name': 'Jungle Crash', 'tag': 'ADVENTURE', 'url': 'https://://mosabitshob.comCASINO_BUNDLE/Jungle_Crash/'},
-    {'name': 'Royal Step Casino', 'tag': 'VIP', 'url': 'https://://mosabitshob.comCASINO_BUNDLE/Royal-step-Casino/'},
-    {'name': 'Lucky Card', 'tag': 'CARDS', 'url': 'https://://mosabitshob.comCASINO_BUNDLE/Lucky_Card/'},
-    {'name': 'Rock Paper Scissors', 'tag': 'QUICK MATCH', 'url': 'https://://mosabitshob.comrps/'},
+    {'name': 'Daily Lucky Spin Wheel', 'tag': 'NEW • BONUS', 'url': 'https://mosabitshob.com'},
+    {'name': 'Astrodice 3D', 'tag': '3D CASINO', 'url': 'assets/games/Astrodice_3D/'},
+    {'name': 'Balloon Crash', 'tag': 'HOT • MULTIPLIER', 'url': 'assets/games/Balloon-Crash/'},
+    {'name': 'Chicken Road', 'tag': 'POPULAR', 'url': 'assets/games/Chicken-Road/'},
+    {'name': 'Money Wheel', 'tag': 'VIP SPIN', 'url': 'assets/games/Money-Wheel/'},
+    {'name': 'Orbit Crash', 'tag': '3D SPACE', 'url': 'assets/games/Orbit-Crash/'},
+    {'name': 'Golden Plinko', 'tag': 'INSTANT WIN', 'url': 'assets/games/plinko/'},
+    {'name': 'Mini Roulette', 'tag': 'CLASSIC', 'url': 'assets/games/mini-rullet/'},
+    {'name': 'Jungle Crash', 'tag': 'ADVENTURE', 'url': 'assets/games/Jungle_Crash/'},
+    {'name': 'Royal Step Casino', 'tag': 'VIP', 'url': 'assets/games/Royal-step-Casino/'},
+    {'name': 'Lucky Card', 'tag': 'CARDS', 'url': 'assets/games/Lucky_Card/'},
+    {'name': 'Rock Paper Scissors', 'tag': 'QUICK MATCH', 'url': 'assets/games/casino-rps/'},
   ];
 
   @override
@@ -52,8 +52,8 @@ class Html5GameLobbyPage extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Image.network(
-                    'assets/games/' + (69 + (i % 15)).toString() + '_' + (39 + (i % 10)).toString() + '.png',
+                  Image.asset(
+                    'assets/vip/vip_' + ((i % 3) + 1).toString() + '.png',
                     width: 46,
                     height: 46,
                     errorBuilder: (_, __, ___) => const Icon(Icons.casino, color: Color(0xFFF5B942), size: 42),
@@ -92,9 +92,12 @@ class _GameWebScreenState extends State<_GameWebScreen> {
   void initState() {
     super.initState();
     _ctrl = WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ;
-    if (widget.url.startsWith("assets/")) { _ctrl.loadFlutterAsset(widget.url + "index.html"); } else { _ctrl.loadRequest(Uri.parse(widget.url)); }
+      ..setJavaScriptMode(JavaScriptMode.unrestricted);
+    if (widget.url.startsWith('assets/')) {
+      _ctrl.loadFlutterAsset(widget.url + 'index.html');
+    } else {
+      _ctrl.loadRequest(Uri.parse(widget.url));
+    }
   }
 
   @override
