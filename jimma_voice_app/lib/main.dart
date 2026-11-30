@@ -837,7 +837,7 @@ RoomSeatSyncService.connect(rId);
               child: Row(children: List<Widget>.of({
                 Expanded(child: Text('📣 ${AppState.lastBigWinner}', overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: Colors.amber, fontWeight: FontWeight.bold))),
                 const SizedBox(width: 6),
-                InkWell(onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const Html5GameLobbyPage())), child: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3), decoration: BoxDecoration(color: Colors.amber, borderRadius: BorderRadius.circular(8)), child: const Text('Join Game', style: TextStyle(color: Colors.black, fontSize: 10, fontWeight: FontWeight.bold)))),
+                InkWell(onTap: _openQuickInRoomGame, child: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3), decoration: BoxDecoration(color: Colors.amber, borderRadius: BorderRadius.circular(8)), child: const Text('Join Game', style: TextStyle(color: Colors.black, fontSize: 10, fontWeight: FontWeight.bold)))),
               })),
             ),
             SizedBox(
@@ -921,7 +921,7 @@ RoomSeatSyncService.connect(rId);
                     ),
                     const SizedBox(height: 8),
                     InkWell(
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const Html5GameLobbyPage())),
+                      onTap: _openQuickInRoomGame,
                       child: Container(padding: const EdgeInsets.all(7), decoration: BoxDecoration(color: Colors.purple.shade800, shape: BoxShape.circle), child: const Icon(Icons.casino, color: Colors.amber, size: 18)),
                     ),
                     const SizedBox(height: 8),
@@ -1018,7 +1018,7 @@ class MeTabPage extends StatelessWidget {
               return Container(
                 decoration: BoxDecoration(color: const Color(0xFF141422), borderRadius: BorderRadius.circular(14), border: Border.all(color: Colors.amber.withOpacity(0.4))),
                 child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Image.asset(url, width: 64, height: 64, errorBuilder: (_, __, ___) => const Icon(Icons.stars, color: Colors.amber, size: 42)),
+                  Image.network(url, width: 64, height: 64, errorBuilder: (_, __, ___) => const Icon(Icons.stars, color: Colors.amber, size: 42)),
                   const SizedBox(height: 6),
                   Text('Frame #' + (idx + 1).toString(), style: const TextStyle(color: Colors.white, fontSize: 12)),
                 ]),
