@@ -486,7 +486,7 @@ IconButton(
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: Colors.amber.withOpacity(0.45)),
               ),
-              child: Row(children: List<Widget>.of({
+              child: Row(children: [
                 CircleAvatar(radius: 28, backgroundColor: Colors.amber, child: Text('${r['mics']}M', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black))),
                 const SizedBox(width: 12),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: List<Widget>.of({
@@ -804,7 +804,7 @@ RoomSeatSyncService.connect(rId);
           child: Column(children: List<Widget>.of({
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              child: Row(children: List<Widget>.of({
+              child: Row(children: [
                 CircleAvatar(backgroundColor: Colors.amber, child: Text((widget.room['host'] as String).substring(0, 1), style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold))),
                 const SizedBox(width: 8),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: List<Widget>.of({
@@ -834,7 +834,7 @@ RoomSeatSyncService.connect(rId);
               margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(gradient: const LinearGradient(colors: <Color>[Color(0xFF1B4332), Color(0xFF7F4F24)]), borderRadius: BorderRadius.circular(10)),
-              child: Row(children: List<Widget>.of({
+              child: Row(children: [
                 Expanded(child: Text('📣 ${AppState.lastBigWinner}', overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: Colors.amber, fontWeight: FontWeight.bold))),
                 const SizedBox(width: 6),
             ),
@@ -884,7 +884,7 @@ RoomSeatSyncService.connect(rId);
               ),
             ),
             Expanded(
-              child: Row(children: List<Widget>.of({
+              child: Row(children: [
                 Expanded(
                   child: Column(children: List<Widget>.of({
                     Row(mainAxisAlignment: MainAxisAlignment.center, children: List<String>.of({'All', 'Room', 'Chat'}).map((f) => InkWell(
@@ -926,7 +926,7 @@ RoomSeatSyncService.connect(rId);
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
               color: Colors.black54,
-              child: Row(children: List<Widget>.of({
+              child: Row(children: [
                 Expanded(
                   child: TextField(
                     controller: _chatCtrl,
