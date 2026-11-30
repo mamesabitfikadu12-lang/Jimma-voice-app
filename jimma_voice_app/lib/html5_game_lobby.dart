@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -6,17 +7,17 @@ class Html5GameLobbyPage extends StatelessWidget {
 
   static final List<Map<String, String>> _games = [
     {'name': 'Daily Lucky Spin Wheel', 'tag': 'NEW • BONUS', 'url': 'https://mosabitshob.com'},
-    {'name': 'Astrodice 3D', 'tag': '3D CASINO', 'url': 'assets/games/Astrodice_3D/'},
-    {'name': 'Balloon Crash', 'tag': 'HOT • MULTIPLIER', 'url': 'assets/games/Balloon-Crash/'},
-    {'name': 'Chicken Road', 'tag': 'POPULAR', 'url': 'assets/games/Chicken-Road/'},
-    {'name': 'Money Wheel', 'tag': 'VIP SPIN', 'url': 'assets/games/Money-Wheel/'},
-    {'name': 'Orbit Crash', 'tag': '3D SPACE', 'url': 'assets/games/Orbit-Crash/'},
-    {'name': 'Golden Plinko', 'tag': 'INSTANT WIN', 'url': 'assets/games/plinko/'},
-    {'name': 'Mini Roulette', 'tag': 'CLASSIC', 'url': 'assets/games/mini-rullet/'},
-    {'name': 'Jungle Crash', 'tag': 'ADVENTURE', 'url': 'assets/games/Jungle_Crash/'},
-    {'name': 'Royal Step Casino', 'tag': 'VIP', 'url': 'assets/games/Royal-step-Casino/'},
-    {'name': 'Lucky Card', 'tag': 'CARDS', 'url': 'assets/games/Lucky_Card/'},
-    {'name': 'Rock Paper Scissors', 'tag': 'QUICK MATCH', 'url': 'assets/games/casino-rps/'},
+    {'name': 'Astrodice 3D', 'tag': '3D CASINO', 'url': 'https://mosabitshob.com'},
+    {'name': 'Balloon Crash', 'tag': 'HOT • MULTIPLIER', 'url': 'https://mosabitshob.com'},
+    {'name': 'Chicken Road', 'tag': 'POPULAR', 'url': 'https://mosabitshob.com'},
+    {'name': 'Money Wheel', 'tag': 'VIP SPIN', 'url': 'https://mosabitshob.com'},
+    {'name': 'Orbit Crash', 'tag': '3D SPACE', 'url': 'https://mosabitshob.com'},
+    {'name': 'Golden Plinko', 'tag': 'INSTANT WIN', 'url': 'https://mosabitshob.com'},
+    {'name': 'Mini Roulette', 'tag': 'CLASSIC', 'url': 'https://mosabitshob.com'},
+    {'name': 'Jungle Crash', 'tag': 'ADVENTURE', 'url': 'https://mosabitshob.com'},
+    {'name': 'Royal Step Casino', 'tag': 'VIP', 'url': 'https://mosabitshob.com'},
+    {'name': 'Lucky Card', 'tag': 'CARDS', 'url': 'https://mosabitshob.com'},
+    {'name': 'Rock Paper Scissors', 'tag': 'QUICK MATCH', 'url': 'https://mosabitshob.com'},
   ];
 
   @override
@@ -91,13 +92,11 @@ class _GameWebScreenState extends State<_GameWebScreen> {
   @override
   void initState() {
     super.initState();
-    _ctrl = WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.unrestricted);
-    if (widget.url.startsWith('assets/')) {
-      _ctrl.loadFlutterAsset(widget.url + 'index.html');
-    } else {
-      _ctrl.loadRequest(Uri.parse(widget.url));
+    _ctrl = WebViewController();
+    if (!kIsWeb) {
+      _ctrl.setJavaScriptMode(JavaScriptMode.unrestricted);
     }
+    _ctrl.loadRequest(Uri.parse(widget.url));
   }
 
   @override
