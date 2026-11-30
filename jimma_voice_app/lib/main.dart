@@ -339,15 +339,15 @@ class _MainShellState extends State<MainShell> {
 
   @override
   Widget build(BuildContext context) {
-    final pages = List<Widget>.of({
+    final pages = [
       HomeTab(onUpd: _refresh),
      Html5GameLobbyPage(onBalanceChanged: _refresh),
       MomentsTab(onUpd: _refresh),
       MessagesTab(onUpd: _refresh),
       MeTabPage(onUpd: _refresh),
-    });
+    ];
     return Scaffold(
-      body: Stack(children: List<Widget>.of({
+      body: Stack(children: [
         pages.elementAt(_idx),
         if (AppState.floatingRoom != null)
           Positioned(
@@ -365,17 +365,17 @@ class _MainShellState extends State<MainShell> {
                   borderRadius: BorderRadius.circular(30),
                   border: Border.all(color: Colors.amber, width: 2),
                 ),
-                child: Row(mainAxisSize: MainAxisSize.min, children: List<Widget>.of({
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
                   const Icon(Icons.graphic_eq, color: Color(0xFFF5B942), size: 20),
                   const SizedBox(width: 6),
                   Text(AppState.floatingRoom!['title'] as String, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.white)),
                   const SizedBox(width: 6),
                   InkWell(onTap: () => setState(() => AppState.floatingRoom = null), child: const Icon(Icons.close, size: 16, color: Colors.amber)),
-                })),
+                ]),
               ),
             ),
           ),
-      })),
+      ]),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _idx,
         type: BottomNavigationBarType.fixed,
@@ -415,15 +415,15 @@ class _HomeTabState extends State<HomeTab> {
     int micCount = 9;
     showDialog(context: context, builder: (ctx) => StatefulBuilder(builder: (ctx, setD) => AlertDialog(
       title: const Text('Create Live Voice Room'),
-      content: Column(mainAxisSize: MainAxisSize.min, children: List<Widget>.of({
+      content: Column(mainAxisSize: MainAxisSize.min, children: [
         TextField(controller: c, decoration: const InputDecoration(labelText: 'Room Title (Education / Party)')),
         const SizedBox(height: 10),
-        Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: List<Widget>.of({
+        Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
           ChoiceChip(label: const Text('9 Mics'), selected: micCount == 9, onSelected: (_) => setD(() => micCount = 9)),
           ChoiceChip(label: const Text('30 Mics'), selected: micCount == 30, onSelected: (_) => setD(() => micCount = 30)),
-        })),
-      })),
-            actions: List<Widget>.of({
+        ]),
+      ]),
+            actions: [
 
         TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
         ElevatedButton(style: ElevatedButton.styleFrom(backgroundColor: Colors.amber, foregroundColor: Colors.black), onPressed: () {
@@ -434,7 +434,7 @@ class _HomeTabState extends State<HomeTab> {
             Navigator.push(context, MaterialPageRoute(builder: (_) => LiveVoiceRoomPage(room: nr, onUpd: widget.onUpd)));
           }
         }, child: const Text('Go Live')),
-      }),
+      ],
     )));
   }
 
@@ -443,7 +443,7 @@ class _HomeTabState extends State<HomeTab> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('ኢትዮ-ድምጽ • Ethio-Voice', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.amber)),
-        actions: List<Widget>.of({IconButton(
+        actions: [IconButton(
   icon: const Icon(Icons.emoji_events, color: Colors.amber),
   tooltip: 'Top Leaderboard',
   onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const TopLeaderboardPage())),
@@ -466,7 +466,7 @@ IconButton(
 
           IconButton(icon: const Icon(Icons.assignment_turned_in, color: Color(0xFFF5B942)), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => TaskCenterPage(onUpd: widget.onUpd)))),
           IconButton(icon: const Icon(Icons.add_circle, color: Colors.amber), onPressed: _createRoom),
-        }),
+        ],
       ),
       body: ListView.builder(
         padding: const EdgeInsets.all(12),
@@ -489,11 +489,11 @@ IconButton(
               child: Row(children: [
                 CircleAvatar(radius: 28, backgroundColor: Colors.amber, child: Text('${r['mics']}M', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black))),
                 const SizedBox(width: 12),
-                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: List<Widget>.of({
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(r['title'] as String, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white)),
                   const SizedBox(height: 4),
                   Text('Host: ${r['host']} • ${r['tag']}', style: const TextStyle(fontSize: 12, color: Colors.white70)),
-                }))),
+                ])),
                 Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5), decoration: BoxDecoration(color: Colors.black45, borderRadius: BorderRadius.circular(14)), child: Text('🔥 ${r['users']}', style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold))),
               })),
             ),
@@ -611,7 +611,7 @@ RoomSeatSyncService.connect(rId);
     });
     showModalBottomSheet(context: context, backgroundColor: const Color(0xFF0F172A), builder: (ctx) => Padding(
       padding: const EdgeInsets.all(16),
-      child: Column(mainAxisSize: MainAxisSize.min, children: List<Widget>.of({
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
         const Text('Basic Tools', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
         const SizedBox(height: 14),
         GridView.builder(
@@ -629,15 +629,15 @@ RoomSeatSyncService.connect(rId);
                   _logs.add({'type': 'Room', 'text': '🛠️ ${t['name']} activated by ${AppState.userName}'});
                 });
               },
-              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: List<Widget>.of({
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Icon(t['ic'] as IconData, color: Colors.white, size: 26),
                 const SizedBox(height: 6),
                 Text(t['name'] as String, textAlign: TextAlign.center, style: const TextStyle(fontSize: 10.5, color: Colors.white70)),
-              })),
+              ]),
             );
           },
         ),
-      })),
+      ]),
     ));
   }
   void _sendGiftSheet() {
@@ -719,8 +719,8 @@ RoomSeatSyncService.connect(rId);
       if (selectedIdx >= list.length) selectedIdx = 0;
       return Padding(
         padding: const EdgeInsets.all(12),
-        child: Column(mainAxisSize: MainAxisSize.min, children: List<Widget>.of({
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: List<Widget>.of({
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('Recipient: $target', style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 12)),
             Wrap(spacing: 6, children: List<String>.of({'All', 'Host', 'Self'}).map((t) => ChoiceChip(
               label: Text(t, style: const TextStyle(fontSize: 10)),
@@ -729,7 +729,7 @@ RoomSeatSyncService.connect(rId);
               labelStyle: TextStyle(color: target == t ? Colors.black : Colors.white),
               onSelected: (_) => setG(() => target = t),
             )).toList()),
-          })),
+          ]),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(children: catalog.keys.map((c) => Padding(
@@ -750,21 +750,21 @@ RoomSeatSyncService.connect(rId);
                   onTap: () => setG(() => selectedIdx = i),
                   child: Container(
                     decoration: BoxDecoration(color: sel ? Colors.teal.withOpacity(0.3) : const Color(0xFF1E293B), borderRadius: BorderRadius.circular(12), border: Border.all(color: sel ? Color(0xFFF5B942) : Colors.white12, width: sel ? 2 : 1)),
-                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: List<Widget>.of({
+                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                       network,
                       Text(g['name'] as String, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.white)),
                       Text('🪙 ${g['cost']}', style: const TextStyle(fontSize: 9.5, color: Colors.amber)),
-                    })),
+                    ]),
                   ),
                 );
               },
             ),
           ),
           const SizedBox(height: 8),
-          Row(children: List<Widget>.of({
+          Row(children: [
             Text('🪙 ${AppState.coins} >', style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 14)),
             const Spacer(),
-            DropdownButton<int>(value: qty, items: List<int>.of({1, 5, 10, 99}).map((q) => DropdownMenuItem(value: q, child: Text('x$q'))).toList(), onChanged: (v) => setG(() => qty = v ?? 1)),
+            DropdownButton<int>(value: qty, items: [1, 5, 10, 99].map((q) => DropdownMenuItem(value: q, child: Text('x$q'))).toList(), onChanged: (v) => setG(() => qty = v ?? 1)),
             const SizedBox(width: 8),
             ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: Color(0xFFF5B942), foregroundColor: Colors.black, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20))),
@@ -787,8 +787,8 @@ RoomSeatSyncService.connect(rId);
               },
               child: const Text('Send', style: TextStyle(fontWeight: FontWeight.bold)),
             ),
-          })),
-        })),
+          ]),
+        ]),
       );
     }));
   }
@@ -801,16 +801,16 @@ RoomSeatSyncService.connect(rId);
       body: Container(
         decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: <Color>[Color(widget.room['c1'] as int), const Color(0xFF0A0E17)])),
         child: SafeArea(
-          child: Column(children: List<Widget>.of({
+          child: Column(children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               child: Row(children: [
                 CircleAvatar(backgroundColor: Colors.amber, child: Text((widget.room['host'] as String).substring(0, 1), style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold))),
                 const SizedBox(width: 8),
-                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: List<Widget>.of({
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(widget.room['title'] as String, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.bold)),
                   Text('ID:${AppState.userId} • $_micCount Seats Mode', style: const TextStyle(fontSize: 10, color: Colors.white70)),
-                }))),
+                ])),
                 TextButton(
                   onPressed: () => setState(() => _micCount = is30 ? 9 : 30),
                   child: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4), decoration: BoxDecoration(color: Colors.amber, borderRadius: BorderRadius.circular(12)), child: Text(is30 ? '9 Mics' : '30 Mics', style: const TextStyle(color: Colors.black, fontSize: 11, fontWeight: FontWeight.bold))),
@@ -828,7 +828,7 @@ RoomSeatSyncService.connect(rId);
 
                 IconButton(tooltip: 'Minimize Room & Do Tasks', icon: const Icon(Icons.picture_in_picture_alt, color: Color(0xFFF5B942)), onPressed: _minimizeRoom),
                 IconButton(icon: const Icon(Icons.close, color: Colors.white), onPressed: () { AppState.floatingRoom = null; Navigator.pop(context); }),
-              })),
+              ]),
             ),
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
@@ -870,7 +870,7 @@ RoomSeatSyncService.connect(rId);
                         ZegoVoiceService.setMicOn(false);
                       }
                     },
-                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: List<Widget>.of({
+                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                       CircleAvatar(
                         radius: is30 ? 15 : 21,
                         backgroundColor: occupied ? Colors.amber : Colors.white12,
@@ -878,7 +878,7 @@ RoomSeatSyncService.connect(rId);
                       ),
                       const SizedBox(height: 2),
                       Text(displayLabel, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 9.5, color: occupied ? Colors.amber : Colors.white70)),
-                    })),
+                    ]),
                   );
                 },
               ),
@@ -886,7 +886,7 @@ RoomSeatSyncService.connect(rId);
             Expanded(
               child: Row(children: [
                 Expanded(
-                  child: Column(children: List<Widget>.of({
+                  child: Column(children: [
                     Row(mainAxisAlignment: MainAxisAlignment.center, children: List<String>.of({'All', 'Room', 'Chat'}).map((f) => InkWell(
                       onTap: () => setState(() => _logFilter = f),
                       child: Container(
@@ -908,18 +908,18 @@ RoomSeatSyncService.connect(rId);
                         ),
                       ),
                     ),
-                  })),
+                  ]),
                 ),
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
-                  child: Column(mainAxisAlignment: MainAxisAlignment.end, children: List<Widget>.of({
+                  child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
                     InkWell(
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => TaskCenterPage(onUpd: () => setState(() {})))),
                       child: Container(padding: const EdgeInsets.all(7), decoration: BoxDecoration(color: Colors.teal.shade800, shape: BoxShape.circle), child: const Icon(Icons.task_alt, color: Colors.white, size: 18)),
                     ),
                     const SizedBox(height: 8),
                     const SizedBox(height: 8),
-                  })),
+                  ]),
                 ),
               })),
             ),
