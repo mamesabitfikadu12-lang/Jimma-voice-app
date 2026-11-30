@@ -213,10 +213,10 @@ class _AuthGatePageState extends State<AuthGatePage> {
           title: const Text('🔐 Forgot Password / OTP Login', style: TextStyle(color: Colors.amber, fontSize: 15, fontWeight: FontWeight.bold)),
           content: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
-              TextField(controller: recCtrl, decoration: const InputDecoration(labelText: 'Registered Email or Phone Number', prefixIcon: Icon(Icons.email, color: Colors.tealAccent))),
+              TextField(controller: recCtrl, decoration: const InputDecoration(labelText: 'Registered Email or Phone Number', prefixIcon: Icon(Icons.email, color: Color(0xFFF5B942)))),
               const SizedBox(height: 10),
               ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.tealAccent, foregroundColor: Colors.black, minimumSize: const Size(double.infinity, 42)),
+                style: ElevatedButton.styleFrom(backgroundColor: Color(0xFFF5B942), foregroundColor: Colors.black, minimumSize: const Size(double.infinity, 42)),
                 onPressed: () async {
                   final res = await CloudSyncService.sendOtp(recCtrl.text.trim());
                   if (res['ok'] == true) {
@@ -284,7 +284,7 @@ class _AuthGatePageState extends State<AuthGatePage> {
                     Row(children: <Widget>[
                       Expanded(child: ElevatedButton(style: ElevatedButton.styleFrom(backgroundColor: _isSignUp ? Colors.amber : Colors.white12, foregroundColor: _isSignUp ? Colors.black : Colors.white), onPressed: () => setState(() => _isSignUp = true), child: const Text('Sign Up'))),
                       const SizedBox(width: 8),
-                      Expanded(child: ElevatedButton(style: ElevatedButton.styleFrom(backgroundColor: !_isSignUp ? Colors.tealAccent : Colors.white12, foregroundColor: !_isSignUp ? Colors.black : Colors.white), onPressed: () => setState(() => _isSignUp = false), child: const Text('Login'))),
+                      Expanded(child: ElevatedButton(style: ElevatedButton.styleFrom(backgroundColor: !_isSignUp ? Color(0xFFF5B942) : Colors.white12, foregroundColor: !_isSignUp ? Colors.black : Colors.white), onPressed: () => setState(() => _isSignUp = false), child: const Text('Login'))),
                     ]),
                     const SizedBox(height: 14),
                     if (_isSignUp) TextField(controller: _nameCtrl, decoration: const InputDecoration(prefixIcon: Icon(Icons.person), labelText: 'Full Name / Nickname')),
@@ -366,7 +366,7 @@ class _MainShellState extends State<MainShell> {
                   border: Border.all(color: Colors.amber, width: 2),
                 ),
                 child: Row(mainAxisSize: MainAxisSize.min, children: List<Widget>.of({
-                  const Icon(Icons.graphic_eq, color: Colors.tealAccent, size: 20),
+                  const Icon(Icons.graphic_eq, color: Color(0xFFF5B942), size: 20),
                   const SizedBox(width: 6),
                   Text(AppState.floatingRoom!['title'] as String, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.white)),
                   const SizedBox(width: 6),
@@ -459,12 +459,12 @@ IconButton(
   ),
 ),
 IconButton(
-  icon: const Icon(Icons.currency_exchange, color: Colors.tealAccent),
+  icon: const Icon(Icons.currency_exchange, color: Color(0xFFF5B942)),
   tooltip: 'Global USDT & Agency Payout',
   onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => UsdtGlobalCashoutPage(onUpdated: widget.onUpd))),
 ),
 
-          IconButton(icon: const Icon(Icons.assignment_turned_in, color: Colors.tealAccent), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => TaskCenterPage(onUpd: widget.onUpd)))),
+          IconButton(icon: const Icon(Icons.assignment_turned_in, color: Color(0xFFF5B942)), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => TaskCenterPage(onUpd: widget.onUpd)))),
           IconButton(icon: const Icon(Icons.add_circle, color: Colors.amber), onPressed: _createRoom),
         }),
       ),
@@ -548,7 +548,7 @@ RoomSeatSyncService.connect(rId);
       child: Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: <Widget>[
           Text('🎮 Official Sud.Tech Games (12) • 🪙 ${AppState.coins}', style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.bold, color: Colors.amber)),
-          const Text('🎙️ Mic Open', style: TextStyle(fontSize: 11, color: Colors.tealAccent)),
+          const Text('🎙️ Mic Open', style: TextStyle(fontSize: 11, color: Color(0xFFF5B942))),
         ]),
         const SizedBox(height: 10),
         SizedBox(
@@ -725,7 +725,7 @@ RoomSeatSyncService.connect(rId);
             Wrap(spacing: 6, children: List<String>.of({'All', 'Host', 'Self'}).map((t) => ChoiceChip(
               label: Text(t, style: const TextStyle(fontSize: 10)),
               selected: target == t,
-              selectedColor: Colors.tealAccent,
+              selectedColor: Color(0xFFF5B942),
               labelStyle: TextStyle(color: target == t ? Colors.black : Colors.white),
               onSelected: (_) => setG(() => target = t),
             )).toList()),
@@ -749,7 +749,7 @@ RoomSeatSyncService.connect(rId);
                 return InkWell(
                   onTap: () => setG(() => selectedIdx = i),
                   child: Container(
-                    decoration: BoxDecoration(color: sel ? Colors.teal.withOpacity(0.3) : const Color(0xFF1E293B), borderRadius: BorderRadius.circular(12), border: Border.all(color: sel ? Colors.tealAccent : Colors.white12, width: sel ? 2 : 1)),
+                    decoration: BoxDecoration(color: sel ? Colors.teal.withOpacity(0.3) : const Color(0xFF1E293B), borderRadius: BorderRadius.circular(12), border: Border.all(color: sel ? Color(0xFFF5B942) : Colors.white12, width: sel ? 2 : 1)),
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: List<Widget>.of({
                       Image.network('https://://mosabitshob.com/assets/gifts/gift_' + ((i % 15) + 1).toString() + '.png', width: 38, height: 38, errorBuilder: (_, __, ___) => Text(g['ic'] as String, style: const TextStyle(fontSize: 24))),
                       Text(g['name'] as String, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.white)),
@@ -767,7 +767,7 @@ RoomSeatSyncService.connect(rId);
             DropdownButton<int>(value: qty, items: List<int>.of({1, 5, 10, 99}).map((q) => DropdownMenuItem(value: q, child: Text('x$q'))).toList(), onChanged: (v) => setG(() => qty = v ?? 1)),
             const SizedBox(width: 8),
             ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.tealAccent, foregroundColor: Colors.black, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20))),
+              style: ElevatedButton.styleFrom(backgroundColor: Color(0xFFF5B942), foregroundColor: Colors.black, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20))),
               onPressed: () {
                 final g = list.elementAt(selectedIdx);
                 final total = (g['cost'] as int) * qty;
@@ -826,7 +826,7 @@ RoomSeatSyncService.connect(rId);
   ),
 ),
 
-                IconButton(tooltip: 'Minimize Room & Do Tasks', icon: const Icon(Icons.picture_in_picture_alt, color: Colors.tealAccent), onPressed: _minimizeRoom),
+                IconButton(tooltip: 'Minimize Room & Do Tasks', icon: const Icon(Icons.picture_in_picture_alt, color: Color(0xFFF5B942)), onPressed: _minimizeRoom),
                 IconButton(icon: const Icon(Icons.close, color: Colors.white), onPressed: () { AppState.floatingRoom = null; Navigator.pop(context); }),
               })),
             ),
@@ -894,7 +894,7 @@ RoomSeatSyncService.connect(rId);
                       child: Container(
                         margin: const EdgeInsets.symmetric(vertical: 3, horizontal: 4),
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(color: _logFilter == f ? Colors.tealAccent : Colors.black45, borderRadius: BorderRadius.circular(10)),
+                        decoration: BoxDecoration(color: _logFilter == f ? Color(0xFFF5B942) : Colors.black45, borderRadius: BorderRadius.circular(10)),
                         child: Text(f, style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: _logFilter == f ? Colors.black : Colors.white70)),
                       ),
                     )).toList()),
@@ -940,7 +940,7 @@ RoomSeatSyncService.connect(rId);
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.send, color: Colors.tealAccent, size: 20),
+                  icon: const Icon(Icons.send, color: Color(0xFFF5B942), size: 20),
                   onPressed: () {
                     if (_chatCtrl.text.trim().isNotEmpty && !AppState.hasProfanity(_chatCtrl.text)) {
                       setState(() => _logs.add(<String, String>{'type': 'chat', 'text': '💬 ${AppState.userName}: ${_chatCtrl.text.trim()}'}));
@@ -956,7 +956,7 @@ RoomSeatSyncService.connect(rId);
                   },
                 ),
                 IconButton(
-                  icon: const Icon(Icons.sports_esports, color: Colors.purpleAccent, size: 22),
+                  icon: const Icon(Icons.sports_esports, color: Color(0xFFF5B942), size: 22),
                   onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => Html5GameLobbyPage(onBalanceChanged: () => setState(() {})))),
 
                 ),
@@ -985,30 +985,30 @@ class MeTabPage extends StatelessWidget {
   void _cb() { if (onUpd != null) onUpd!(); }
   @override
   Widget build(BuildContext c) => Scaffold(
-    backgroundColor: const Color(0xFF0A0A14),
+    backgroundColor: const Color(0xFF07070D),
     appBar: AppBar(
-      backgroundColor: const Color(0xFF121224),
+      backgroundColor: const Color(0xFF10101A),
       title: const Text('My Profile & Wallet', style: TextStyle(color: Colors.white)),
       actions: [IconButton(icon: const Icon(Icons.admin_panel_settings, color: Colors.amber), onPressed: () => Navigator.push(c, MaterialPageRoute(builder: (_) => SuperAdminPanel(onUpd: _cb))))],
     ),
     body: ListView(padding: const EdgeInsets.all(16), children: [
       ListTile(
-        tileColor: const Color(0xFF151528),
+        tileColor: const Color(0xFF141422),
         leading: const CircleAvatar(backgroundColor: Colors.amber, child: Icon(Icons.person, color: Colors.black)),
         title: Text(AppState.userName, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         subtitle: Text('Coins: ' + AppState.coins.toString(), style: const TextStyle(color: Colors.amber)),
       ),
       const SizedBox(height: 12),
-      ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.monetization_on, color: Colors.amber), title: const Text('Coin Store & ShegerPay / USDT', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => UsdtGlobalCashoutPage(onUpdated: _cb)))),
-      ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.card_giftcard, color: Colors.greenAccent), title: const Text('Daily Tasks & Invite (+500 Coins)', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => TaskCenterPage(onUpd: _cb)))),
+      ListTile(tileColor: const Color(0xFF141422), leading: const Icon(Icons.monetization_on, color: Colors.amber), title: const Text('Coin Store & ShegerPay / USDT', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => UsdtGlobalCashoutPage(onUpdated: _cb)))),
+      ListTile(tileColor: const Color(0xFF141422), leading: const Icon(Icons.card_giftcard, color: Colors.greenAccent), title: const Text('Daily Tasks & Invite (+500 Coins)', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => TaskCenterPage(onUpd: _cb)))),
       ListTile(
-        tileColor: const Color(0xFF151528),
+        tileColor: const Color(0xFF141422),
         leading: const Icon(Icons.auto_awesome, color: Colors.amber),
         title: const Text('VIP Avatar Frames & Banners (15+)', style: TextStyle(color: Colors.white)),
         subtitle: const Text('Equip purchased 3D frames & room banners', style: TextStyle(color: Colors.white60, fontSize: 12)),
         onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => Scaffold(
-          backgroundColor: const Color(0xFF0A0A14),
-          appBar: AppBar(backgroundColor: const Color(0xFF121224), title: const Text('VIP Frames & Banners', style: TextStyle(color: Colors.white))),
+          backgroundColor: const Color(0xFF07070D),
+          appBar: AppBar(backgroundColor: const Color(0xFF10101A), title: const Text('VIP Frames & Banners', style: TextStyle(color: Colors.white))),
           body: GridView.builder(
             padding: const EdgeInsets.all(14),
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 10),
@@ -1016,7 +1016,7 @@ class MeTabPage extends StatelessWidget {
             itemBuilder: (_, idx) {
               final url = 'https://://mosabitshob.com/assets/frames/frame_' + (idx + 1).toString() + '.png';
               return Container(
-                decoration: BoxDecoration(color: const Color(0xFF151528), borderRadius: BorderRadius.circular(14), border: Border.all(color: Colors.amber.withOpacity(0.4))),
+                decoration: BoxDecoration(color: const Color(0xFF141422), borderRadius: BorderRadius.circular(14), border: Border.all(color: Colors.amber.withOpacity(0.4))),
                 child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                   Image.network(url, width: 64, height: 64, errorBuilder: (_, __, ___) => const Icon(Icons.stars, color: Colors.amber, size: 42)),
                   const SizedBox(height: 6),
@@ -1027,9 +1027,9 @@ class MeTabPage extends StatelessWidget {
           ),
         ))),
       ),
-      ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.sports_esports, color: Colors.purpleAccent), title: const Text('3D HTML5 & Casino Games Lobby', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => Html5GameLobbyPage(onBalanceChanged: _cb)))),
-      ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.groups, color: Colors.lightBlueAccent), title: const Text('Agency & Host Center', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => AgencyCenterPage(onUpd: _cb)))),
-      ListTile(tileColor: const Color(0xFF151528), leading: const Icon(Icons.support_agent, color: Colors.orangeAccent), title: const Text('Customer Support & Contact', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const ContactCenterPage()))),
+      ListTile(tileColor: const Color(0xFF141422), leading: const Icon(Icons.sports_esports, color: Color(0xFFF5B942)), title: const Text('3D HTML5 & Casino Games Lobby', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => Html5GameLobbyPage(onBalanceChanged: _cb)))),
+      ListTile(tileColor: const Color(0xFF141422), leading: const Icon(Icons.business_center, color: Color(0xFFF5B942)), title: const Text('Agency & Host Center', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => AgencyCenterPage(onUpd: _cb)))),
+      ListTile(tileColor: const Color(0xFF141422), leading: const Icon(Icons.support_agent, color: Colors.orangeAccent), title: const Text('Customer Support & Contact', style: TextStyle(color: Colors.white)), onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const ContactCenterPage()))),
     ]),
   );
 }
@@ -1038,14 +1038,14 @@ class MessagesTab extends StatelessWidget {
   const MessagesTab({super.key, this.onUpd});
   @override
   Widget build(BuildContext c) => Scaffold(
-    backgroundColor: const Color(0xFF0A0A14),
-    appBar: AppBar(backgroundColor: const Color(0xFF121224), title: const Text('Messages & Notifications', style: TextStyle(color: Colors.white))),
+    backgroundColor: const Color(0xFF07070D),
+    appBar: AppBar(backgroundColor: const Color(0xFF10101A), title: const Text('Messages & Notifications', style: TextStyle(color: Colors.white))),
     body: ListView.builder(
       padding: const EdgeInsets.all(12),
       itemCount: AppState.chatMessages.length,
       itemBuilder: (_, k) {
         final m = AppState.chatMessages[k];
-        return Card(color: const Color(0xFF151528), child: ListTile(
+        return Card(color: const Color(0xFF141422), child: ListTile(
           title: Text(m['sender'] ?? 'Voice Chat ET', style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold)),
           subtitle: Text(m['content'] ?? '', style: const TextStyle(color: Colors.white)),
         ));
