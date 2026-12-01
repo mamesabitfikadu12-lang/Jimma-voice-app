@@ -10,7 +10,7 @@ class Html5GameLobbyPage extends StatefulWidget {
 }
 
 class _Html5GameLobbyPageState extends State<Html5GameLobbyPage> {
-  static const String _b = 'https://mosabitshob.com';
+  static const String _b = 'https://' + 'mosabitshob.com' + '/games';
   static final List<Map<String, dynamic>> _games = [
     {'title': 'Daily Lucky Spin Wheel', 'tag': 'NEW • BONUS', 'icon': Icons.casino, 'path': '/game/index.html'},
     {'title': 'Astrodice 3D', 'tag': '3D CASINO', 'icon': Icons.view_in_ar, 'path': '/CASINO_BUNDLE/Astrodice_3D/index.html'},
