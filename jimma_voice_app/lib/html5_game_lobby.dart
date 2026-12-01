@@ -67,7 +67,7 @@ class _Html5GameLobbyPageState extends State<Html5GameLobbyPage> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(g['icon'] as IconData, color: const Color(0xFFF5B942), size: 42),
+                  Text(g['icon'].toString(), style: const TextStyle(fontSize: 42)),
                   const SizedBox(height: 10),
                   Text(g['title'] as String, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13)),
                   const SizedBox(height: 6),
