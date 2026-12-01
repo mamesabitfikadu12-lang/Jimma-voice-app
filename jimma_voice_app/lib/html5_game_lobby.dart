@@ -10,27 +10,27 @@ class Html5GameLobbyPage extends StatefulWidget {
 }
 
 class _Html5GameLobbyPageState extends State<Html5GameLobbyPage> {
-  static const String _b = 'https://' + 'mosabitshob.com' + '/games';
-  static final List<Map<String, dynamic>> _games = [
-    {'title': 'Daily Lucky Spin Wheel', 'tag': 'NEW • BONUS', 'icon': '🎡', 'path': '/index.php'},
+  static const List<Map<String, String>> _games = [
+    {'title': 'Daily Lucky Spin Wheel', 'tag': 'NEW BONUS', 'icon': '🎡', 'path': '/index.php'},
     {'title': 'Astrodice 3D', 'tag': '3D CASINO', 'icon': '🎲', 'path': '/CASINO_BUNDLE/Astrodice_3D/index.html'},
-    {'title': 'Balloon Crash', 'tag': 'HOT • MULTIPLIER', 'icon': '🎈', 'path': '/CASINO_BUNDLE/Balloon-Crash/index.html'},
+    {'title': 'Balloon Crash', 'tag': 'HOT MULTIPLIER', 'icon': '🎈', 'path': '/CASINO_BUNDLE/Balloon-Crash/index.html'},
     {'title': 'Chicken Road', 'tag': 'POPULAR', 'icon': '🐔', 'path': '/CASINO_BUNDLE/Chicken-Road/index.html'},
-    {'title': 'Money Wheel', 'tag': 'VIP SPIN', 'icon': '🎯', 'path': '/CASINO_BUNDLE/Money-Wheel/index.html'},
+    {'title': 'Money Wheel', 'tag': 'VIP SPIN', 'icon': '🎰', 'path': '/CASINO_BUNDLE/Money-Wheel/index.html'},
     {'title': 'Orbit Crash', 'tag': '3D SPACE', 'icon': '🚀', 'path': '/CASINO_BUNDLE/Orbit-Crash/index.html'},
     {'title': 'Golden Plinko', 'tag': 'INSTANT WIN', 'icon': '✨', 'path': '/CASINO_BUNDLE/plinko/index.html'},
-    {'title': 'Mini Roulette', 'tag': 'CLASSIC', 'icon': '🎰', 'path': '/CASINO_BUNDLE/mini-rullet/index.html'},
+    {'title': 'Mini Roulette', 'tag': 'CLASSIC', 'icon': '🎯', 'path': '/CASINO_BUNDLE/mini-rullet/index.html'},
     {'title': 'Jungle Crash', 'tag': 'ADVENTURE', 'icon': '🌴', 'path': '/CASINO_BUNDLE/Jungle_Crash/index.html'},
-    {'title': 'Royal Step Casino', 'tag': 'VIP', 'icon': '👑', 'path': '/CASINO_BUNDLE/Royal-step-Casino/index.html'},
-    {'title': 'Lucky Card', 'tag': 'CARDS', 'icon': '🃏', 'path': '/CASINO_BUNDLE/Lucky_Card/index.html'},
-    {'title': 'Rock Paper Scissors', 'tag': 'QUICK MATCH', 'icon': '✊', 'path': '/CASINO_BUNDLE/casino-rps/index.html'},
-    {'title': 'Chick Thimble', 'tag': 'BONUS', 'icon': '🥚', 'path': '/CASINO_BUNDLE/chick-thimble/index.html'},
-    {'title': 'Royal Under Over 7', 'tag': 'DICE', 'icon': '7️⃣', 'path': '/CASINO_BUNDLE/Royal_Under_Over7/index.html'},
+    {'title': 'Royal Step Casino', 'tag': 'ROYAL VIP', 'icon': '👑', 'path': '/CASINO_BUNDLE/Royal-step-Casino/index.html'},
+    {'title': 'Lucky Card', 'tag': 'HIGH PAYOUT', 'icon': '🃏', 'path': '/CASINO_BUNDLE/Lucky_Card/index.html'},
+    {'title': 'Rock Paper Scissors', 'tag': 'PVP BATTLE', 'icon': '✊', 'path': '/CASINO_BUNDLE/casino-rps/index.html'},
+    {'title': 'Chick Thimble', 'tag': 'SKILL WIN', 'icon': '🥚', 'path': '/CASINO_BUNDLE/chick-thimble/index.html'},
+    {'title': 'Royal Under Over 7', 'tag': 'DICE 7', 'icon': '🎲', 'path': '/CASINO_BUNDLE/Royal_Under_Over7/index.html'},
     {'title': 'Stairway to Wealth', 'tag': 'JACKPOT', 'icon': '🏆', 'path': '/CASINO_BUNDLE/stairway-to-wealth/index.html'},
+    {'title': 'FX Casino', 'tag': 'PRO TRADE', 'icon': '📈', 'path': '/CASINO_BUNDLE/FX_Casino/index.html'},
   ];
 
   Future<void> _launchGame(String path) async {
-    final uri = Uri.parse('$_b$path');
+    final uri = Uri.parse('https://mosabitshob.com' + path);
     await launchUrl(uri, mode: LaunchMode.inAppWebView);
   }
 
@@ -49,32 +49,29 @@ class _Html5GameLobbyPageState extends State<Html5GameLobbyPage> {
           crossAxisCount: 2,
           crossAxisSpacing: 12,
           mainAxisSpacing: 12,
-          childAspectRatio: 1.05,
+          childAspectRatio: 0.96,
         ),
         itemCount: _games.length,
-        itemBuilder: (ctx, i) {
-          final g = _games[i];
+        itemBuilder: (context, idx) {
+          final g = _games[idx];
           return InkWell(
-            borderRadius: BorderRadius.circular(16),
-            onTap: () => _launchGame(g['path'] as String),
+            onTap: () => _launchGame(g['path']!),
+            borderRadius: BorderRadius.circular(18),
             child: Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(colors: [Color(0xFF1A1508), Color(0xFF0E0E18)], begin: Alignment.topLeft, end: Alignment.bottomRight),
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFF5B942), width: 1.2),
+                color: const Color(0xFF141422),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: const Color(0xFFF5B942).withOpacity(0.45)),
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(g['icon'].toString(), style: const TextStyle(fontSize: 42)),
                   const SizedBox(height: 10),
-                  Text(g['title'] as String, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13)),
                   const SizedBox(height: 6),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(color: const Color(0xFFF5B942).withOpacity(0.2), borderRadius: BorderRadius.circular(8)),
-                    child: Text(g['tag'] as String, style: const TextStyle(color: Color(0xFFF5B942), fontSize: 10, fontWeight: FontWeight.w600)),
                   ),
                 ],
               ),
