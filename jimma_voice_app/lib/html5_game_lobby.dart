@@ -10,23 +10,27 @@ class Html5GameLobbyPage extends StatefulWidget {
 }
 
 class _Html5GameLobbyPageState extends State<Html5GameLobbyPage> {
+  static const String _b = 'https://mosabitshob.com';
   static final List<Map<String, dynamic>> _games = [
-    {'title': 'Daily Lucky Spin Wheel', 'tag': 'NEW • BONUS', 'icon': Icons.casino, 'url': 'https://mosabitshob.com'},
-    {'title': 'Astrodice 3D', 'tag': '3D CASINO', 'icon': Icons.view_in_ar, 'url': 'https://mosabitshob.com'},
-    {'title': 'Balloon Crash', 'tag': 'HOT • MULTIPLIER', 'icon': Icons.air, 'url': 'https://mosabitshob.com'},
-    {'title': 'Chicken Road', 'tag': 'POPULAR', 'icon': Icons.directions_run, 'url': 'https://mosabitshob.com'},
-    {'title': 'Money Wheel', 'tag': 'VIP SPIN', 'icon': Icons.track_changes, 'url': 'https://mosabitshob.com'},
-    {'title': 'Orbit Crash', 'tag': '3D SPACE', 'icon': Icons.rocket_launch, 'url': 'https://mosabitshob.com'},
-    {'title': 'Golden Plinko', 'tag': 'INSTANT WIN', 'icon': Icons.auto_awesome, 'url': 'https://mosabitshob.com'},
-    {'title': 'Mini Roulette', 'tag': 'CLASSIC', 'icon': Icons.donut_large, 'url': 'https://mosabitshob.com'},
-    {'title': 'Jungle Crash', 'tag': 'ADVENTURE', 'icon': Icons.forest, 'url': 'https://mosabitshob.com'},
-    {'title': 'Royal Step Casino', 'tag': 'VIP', 'icon': Icons.workspace_premium, 'url': 'https://mosabitshob.com'},
-    {'title': 'Lucky Card', 'tag': 'CARDS', 'icon': Icons.style, 'url': 'https://mosabitshob.com'},
-    {'title': 'Rock Paper Scissors', 'tag': 'QUICK MATCH', 'icon': Icons.sports_mma, 'url': 'https://mosabitshob.com'},
+    {'title': 'Daily Lucky Spin Wheel', 'tag': 'NEW • BONUS', 'icon': Icons.casino, 'path': '/game/index.html'},
+    {'title': 'Astrodice 3D', 'tag': '3D CASINO', 'icon': Icons.view_in_ar, 'path': '/CASINO_BUNDLE/Astrodice_3D/index.html'},
+    {'title': 'Balloon Crash', 'tag': 'HOT • MULTIPLIER', 'icon': Icons.air, 'path': '/CASINO_BUNDLE/Balloon-Crash/index.html'},
+    {'title': 'Chicken Road', 'tag': 'POPULAR', 'icon': Icons.directions_run, 'path': '/CASINO_BUNDLE/Chicken-Road/index.html'},
+    {'title': 'Money Wheel', 'tag': 'VIP SPIN', 'icon': Icons.track_changes, 'path': '/CASINO_BUNDLE/Money-Wheel/index.html'},
+    {'title': 'Orbit Crash', 'tag': '3D SPACE', 'icon': Icons.rocket_launch, 'path': '/CASINO_BUNDLE/Orbit-Crash/index.html'},
+    {'title': 'Golden Plinko', 'tag': 'INSTANT WIN', 'icon': Icons.auto_awesome, 'path': '/CASINO_BUNDLE/plinko/index.html'},
+    {'title': 'Mini Roulette', 'tag': 'CLASSIC', 'icon': Icons.donut_large, 'path': '/CASINO_BUNDLE/mini-rullet/index.html'},
+    {'title': 'Jungle Crash', 'tag': 'ADVENTURE', 'icon': Icons.forest, 'path': '/CASINO_BUNDLE/Jungle_Crash/index.html'},
+    {'title': 'Royal Step Casino', 'tag': 'VIP', 'icon': Icons.workspace_premium, 'path': '/CASINO_BUNDLE/Royal-step-Casino/index.html'},
+    {'title': 'Lucky Card', 'tag': 'CARDS', 'icon': Icons.style, 'path': '/CASINO_BUNDLE/Lucky_Card/index.html'},
+    {'title': 'Rock Paper Scissors', 'tag': 'QUICK MATCH', 'icon': Icons.sports_mma, 'path': '/CASINO_BUNDLE/casino-rps/index.html'},
+    {'title': 'Chick Thimble', 'tag': 'BONUS', 'icon': Icons.egg, 'path': '/CASINO_BUNDLE/chick-thimble/index.html'},
+    {'title': 'Royal Under Over 7', 'tag': 'DICE', 'icon': Icons.looks_one, 'path': '/CASINO_BUNDLE/Royal_Under_Over7/index.html'},
+    {'title': 'Stairway to Wealth', 'tag': 'JACKPOT', 'icon': Icons.stairs, 'path': '/CASINO_BUNDLE/stairway-to-wealth/index.html'},
   ];
 
-  Future<void> _launchGame(String url) async {
-    final uri = Uri.parse(url);
+  Future<void> _launchGame(String path) async {
+    final uri = Uri.parse('$_b$path');
     await launchUrl(uri, mode: LaunchMode.inAppWebView);
   }
 
@@ -52,7 +56,7 @@ class _Html5GameLobbyPageState extends State<Html5GameLobbyPage> {
           final g = _games[i];
           return InkWell(
             borderRadius: BorderRadius.circular(16),
-            onTap: () => _launchGame(g['url'] as String),
+            onTap: () => _launchGame(g['path'] as String),
             child: Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
