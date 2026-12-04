@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-class HalaWalletState {
+class JimmaWalletState {
   static int coins = 0;
   static double points = 0.0;
   static List<Map<String, String>> agencies = [
@@ -13,14 +13,14 @@ class HalaWalletState {
 }
 
 // 1. Coin Seller (Transfer min 100,000, Recharge, Exchange)
-class HalaCoinSellerPage extends StatefulWidget {
+class JimmaCoinSellerPage extends StatefulWidget {
   final VoidCallback? onUpdate;
-  const HalaCoinSellerPage({super.key, this.onUpdate});
+  const JimmaCoinSellerPage({super.key, this.onUpdate});
   @override
-  State<HalaCoinSellerPage> createState() => _HalaCoinSellerPageState();
+  State<JimmaCoinSellerPage> createState() => _JimmaCoinSellerPageState();
 }
 
-class _HalaCoinSellerPageState extends State<HalaCoinSellerPage> with SingleTickerProviderStateMixin {
+class _JimmaCoinSellerPageState extends State<JimmaCoinSellerPage> with SingleTickerProviderStateMixin {
   late TabController _tab;
   bool isUser = true;
   final _idCtrl = TextEditingController();
@@ -44,7 +44,7 @@ class _HalaCoinSellerPageState extends State<HalaCoinSellerPage> with SingleTick
   }
 
   Widget _transfer() => ListView(padding: const EdgeInsets.all(14), children: [
-    Text('My Balance: ${HalaWalletState.coins} Coins', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+    Text('My Balance: ${JimmaWalletState.coins} Coins', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
     const SizedBox(height: 10),
     Row(children: [
       ChoiceChip(label: const Text('User'), selected: isUser, onSelected: (_) => setState(() => isUser = true)),
@@ -69,8 +69,8 @@ class _HalaCoinSellerPageState extends State<HalaCoinSellerPage> with SingleTick
           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Minimum transfer is 100,000!')));
           return;
         }
-        if (HalaWalletState.coins >= amt) {
-          setState(() => HalaWalletState.coins -= amt);
+        if (JimmaWalletState.coins >= amt) {
+          setState(() => JimmaWalletState.coins -= amt);
           widget.onUpdate?.call();
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Transferred $amt to ${_idCtrl.text}')));
         }
@@ -89,12 +89,12 @@ class _HalaCoinSellerPageState extends State<HalaCoinSellerPage> with SingleTick
   ]);
 
   Widget _exchange() => ListView(padding: const EdgeInsets.all(14), children: [
-    Text('Points: ${HalaWalletState.points.toStringAsFixed(0)} (Min Exchange: 100,000 Points)'),
+    Text('Points: ${JimmaWalletState.points.toStringAsFixed(0)} (Min Exchange: 100,000 Points)'),
     const SizedBox(height: 10),
     ElevatedButton(
       onPressed: () {
-        if (HalaWalletState.points >= 100000) {
-          setState(() { HalaWalletState.points -= 100000; HalaWalletState.coins += 90000; });
+        if (JimmaWalletState.points >= 100000) {
+          setState(() { JimmaWalletState.points -= 100000; JimmaWalletState.coins += 90000; });
           widget.onUpdate?.call();
         } else {
           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Minimum 100,000 Points required!')));
@@ -106,13 +106,13 @@ class _HalaCoinSellerPageState extends State<HalaCoinSellerPage> with SingleTick
 }
 
 // 2. Big Agency Registration & Payroll Payout Center
-class HalaAgencyPayrollPage extends StatefulWidget {
-  const HalaAgencyPayrollPage({super.key});
+class JimmaAgencyPayrollPage extends StatefulWidget {
+  const JimmaAgencyPayrollPage({super.key});
   @override
-  State<HalaAgencyPayrollPage> createState() => _HalaAgencyPayrollPageState();
+  State<JimmaAgencyPayrollPage> createState() => _JimmaAgencyPayrollPageState();
 }
 
-class _HalaAgencyPayrollPageState extends State<HalaAgencyPayrollPage> with SingleTickerProviderStateMixin {
+class _JimmaAgencyPayrollPageState extends State<JimmaAgencyPayrollPage> with SingleTickerProviderStateMixin {
   late TabController _tab;
   final _agName = TextEditingController();
   final _ownerName = TextEditingController();
@@ -160,7 +160,7 @@ class _HalaAgencyPayrollPageState extends State<HalaAgencyPayrollPage> with Sing
       style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF00BFA5), foregroundColor: Colors.white),
       onPressed: () {
         if (_agName.text.isNotEmpty && _tgPhone.text.isNotEmpty) {
-          setState(() => HalaWalletState.agencies.add({'name': _agName.text, 'id': 'NEW', 'owner': _ownerName.text, 'phone': _tgPhone.text, 'status': 'Submitted for Payroll'}));
+          setState(() => JimmaWalletState.agencies.add({'name': _agName.text, 'id': 'NEW', 'owner': _ownerName.text, 'phone': _tgPhone.text, 'status': 'Submitted for Payroll'}));
           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Galmeen Agency keessanii gara Payroll Admin ergameera!')));
         }
       },
@@ -168,13 +168,13 @@ class _HalaAgencyPayrollPageState extends State<HalaAgencyPayrollPage> with Sing
     ),
     const Divider(),
     const Text('Registered Agencies:', style: TextStyle(fontWeight: FontWeight.bold)),
-    ...HalaWalletState.agencies.map((a) => ListTile(title: Text(a['name']!), subtitle: Text('${a['owner']} | ${a['phone']}'), trailing: Text(a['status']!, style: const TextStyle(color: Colors.green)))),
+    ...JimmaWalletState.agencies.map((a) => ListTile(title: Text(a['name']!), subtitle: Text('${a['owner']} | ${a['phone']}'), trailing: Text(a['status']!, style: const TextStyle(color: Colors.green)))),
   ]);
 
   Widget _payrollTab() => ListView(padding: const EdgeInsets.all(14), children: [
     const Text('Payroll Cashout Requests (Min 100,000 Points):', style: TextStyle(fontWeight: FontWeight.bold)),
     const SizedBox(height: 8),
-    ...HalaWalletState.payoutQueue.map((p) => Card(
+    ...JimmaWalletState.payoutQueue.map((p) => Card(
       child: ListTile(
         title: Text('${p['user']} - ${p['points']} Points'),
         subtitle: Text('Method: ${p['method']} | ${p['status']}'),

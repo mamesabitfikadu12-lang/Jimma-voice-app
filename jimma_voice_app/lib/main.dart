@@ -1,4 +1,4 @@
-import 'hala_pro_panels.dart';
+import 'jimma_pro_panels.dart';
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
@@ -649,14 +649,14 @@ RoomSeatSyncService.connect(rId);
 
     final Map<String, List<Map<String, dynamic>>> catalog = {
       'Anniversary': List<Map<String, dynamic>>.of({
-        {'ic': '🎂', 'name': 'Birthday Hala', 'cost': 500},
+        {'ic': '🎂', 'name': 'Birthday Jimma', 'cost': 500},
         {'ic': '🎉', 'name': 'Party Confetti', 'cost': 1000},
         {'ic': '🥂', 'name': 'Golden Toast', 'cost': 5000},
         {'ic': '👑', 'name': 'Anniversary Crown', 'cost': 50000},
       }),
       'Hot': List<Map<String, dynamic>>.of({
         {'ic': '🧧', 'name': 'Lucky Bag', 'cost': 100},
-        {'ic': '🐘', 'name': 'HalaElephant', 'cost': 100},
+        {'ic': '🐘', 'name': 'JimmaElephant', 'cost': 100},
         {'ic': '💖', 'name': 'Heart', 'cost': 100},
         {'ic': '🔦', 'name': 'Light Stick', 'cost': 200},
         {'ic': '🍹', 'name': 'Beverage', 'cost': 300},
@@ -681,7 +681,7 @@ RoomSeatSyncService.connect(rId);
       }),
       'Lucky': List<Map<String, dynamic>>.of({
         {'ic': '🍭', 'name': 'Lollipop', 'cost': 10},
-        {'ic': '🍾', 'name': 'Hala Champagne', 'cost': 10},
+        {'ic': '🍾', 'name': 'Jimma Champagne', 'cost': 10},
         {'ic': '🐚', 'name': 'Capiz', 'cost': 20},
         {'ic': '🧸', 'name': 'Teddy Bear', 'cost': 50},
         {'ic': '⭐', 'name': 'Star', 'cost': 50},
