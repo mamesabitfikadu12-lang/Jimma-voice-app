@@ -140,11 +140,7 @@ class _JimmaAgencyPayrollPageState extends State<JimmaAgencyPayrollPage> with Si
       color: Color(0xFFE0F2F1),
       child: Padding(
         padding: EdgeInsets.all(12),
-        child: Text('Ulaagaalee Galmee Agency Gurguddaa:
-1. Maqaa Agency & App ID sirrii
-2. Lakkoofsa WhatsApp / Telegram hojjetu
-3. Teessoo Payout (USDT TRC20 ykn Baankii Itoophiyaa)
-4. Yoo xiqqaate Host 5+ galmeessuu', style: TextStyle(fontWeight: FontWeight.w600)),
+        child: Text('Ulaagaalee Galmee Agency Gurguddaa:\n1. Maqaa Agency & App ID sirrii\n2. Lakkoofsa WhatsApp / Telegram hojjetu\n3. Teessoo Payout (USDT TRC20 ykn Baankii Itoophiyaa)\n4. Yoo xiqqaate Host 5+ galmeessuu', style: TextStyle(fontWeight: FontWeight.w600)),
       ),
     ),
     const SizedBox(height: 10),
