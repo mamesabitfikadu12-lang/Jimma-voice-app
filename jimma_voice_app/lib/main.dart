@@ -41,7 +41,7 @@ class AppState {
   static String userName = 'Ethio_User_${Random().nextInt(900) + 100}';
   static String userPhone = '';
   static String userId = '${Random().nextInt(8999999) + 1000000}';
-  static int coins = 5000;
+  static int coins = 0;
   static double points = 0.0;
   static int vipLevel = 0;
   static int hostLv = 1;

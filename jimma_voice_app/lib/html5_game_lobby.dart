@@ -15,7 +15,7 @@ class _Html5GameLobbyPageState extends State<Html5GameLobbyPage> {
     {'title': 'Astrodice 3D', 'tag': '3D CASINO', 'icon': '\u{1F3B2}', 'path': '/CASINO_BUNDLE/Astrodice_3D/index.html'},
     {'title': 'Balloon Crash', 'tag': 'HOT MULTIPLIER', 'icon': '\u{1F388}', 'path': '/CASINO_BUNDLE/Balloon-Crash/index.html'},
     {'title': 'Chicken Road', 'tag': 'POPULAR', 'icon': '\u{1F414}', 'path': '/CASINO_BUNDLE/Chicken-Road/index.html'},
-    {'title': 'Money Wheel', 'tag': 'VIP SPIN', 'icon': '\u{1F3B0}', 'path': '/CASINO_BUNDLE/Money-Wheel/index.html'},
+    {'title': 'Money Wheel', 'tag': 'VIP SPIN', 'icon': '\u{1F3B0}', 'path': '/wheel.html'},
     {'title': 'Orbit Crash', 'tag': '3D SPACE', 'icon': '\u{1F680}', 'path': '/CASINO_BUNDLE/Orbit-Crash/index.html'},
     {'title': 'Golden Plinko', 'tag': 'INSTANT WIN', 'icon': '\u{2728}', 'path': '/CASINO_BUNDLE/plinko/index.html'},
     {'title': 'Mini Roulette', 'tag': 'CLASSIC', 'icon': '\u{1F3AF}', 'path': '/CASINO_BUNDLE/mini-rullet/index.html'},
