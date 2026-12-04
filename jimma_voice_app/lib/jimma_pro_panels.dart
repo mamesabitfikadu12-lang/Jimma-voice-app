@@ -186,3 +186,64 @@ class _JimmaAgencyPayrollPageState extends State<JimmaAgencyPayrollPage> with Si
     )),
   ]);
 }
+
+class JimmaPointsCenterPage extends StatefulWidget {
+  final VoidCallback? onUpdate;
+  const JimmaPointsCenterPage({super.key, this.onUpdate});
+  @override
+  State<JimmaPointsCenterPage> createState() => _JimmaPointsCenterPageState();
+}
+
+class _JimmaPointsCenterPageState extends State<JimmaPointsCenterPage> with SingleTickerProviderStateMixin {
+  late TabController _tab;
+  String currency = 'Ethiopia ETB';
+  String payMethod = 'ShegerPay';
+  final _qtyCtrl = TextEditingController();
+  final _walletCtrl = TextEditingController();
+  final _toIdCtrl = TextEditingController();
+
+  @override
+  void initState() { super.initState(); _tab = TabController(length: 3, vsync: this); }
+
+  @override
+  Widget build(BuildContext context) {
+    final currencies = ['Ethiopia ETB', 'ShegerPay-USD', 'USDT', 'BINANCE-USDT', 'Kenya KES', 'Nigeria NGN'];
+    final methods = (currency == 'Ethiopia ETB' || currency == 'ShegerPay-USD') ? ['ShegerPay', 'Telebirr', 'CBE Birr', 'Bank of Abyssinia'] : ['USDT-TRC20', 'Binance Pay ID', 'ShegerPay Global'];
+    if (!methods.contains(payMethod)) payMethod = methods.first;
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Points'), backgroundColor: const Color(0xFF00BFA5), foregroundColor: Colors.white, bottom: TabBar(controller: _tab, labelColor: Colors.white, tabs: const [Tab(text: 'Cash out'), Tab(text: 'Exchange'), Tab(text: 'Transfer')])),
+      body: TabBarView(controller: _tab, children: [
+        ListView(padding: const EdgeInsets.all(14), children: [
+          Text('Points Balance: ${JimmaWalletState.points.toStringAsFixed(2)}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 10),
+          DropdownButtonFormField<String>(value: currency, decoration: const InputDecoration(labelText: 'Currency Type', border: OutlineInputBorder()), items: currencies.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(), onChanged: (v) => setState(() => currency = v ?? 'Ethiopia ETB')),
+          const SizedBox(height: 10),
+          DropdownButtonFormField<String>(value: payMethod, decoration: const InputDecoration(labelText: 'Payment Method', border: OutlineInputBorder()), items: methods.map((m) => DropdownMenuItem(value: m, child: Text(m))).toList(), onChanged: (v) => setState(() => payMethod = v ?? methods.first)),
+          const SizedBox(height: 10),
+          TextField(controller: _walletCtrl, decoration: InputDecoration(labelText: '$payMethod Account / Phone / Wallet', border: const OutlineInputBorder())),
+          const SizedBox(height: 10),
+          TextField(controller: _qtyCtrl, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Amount (Multiple of 100000)', border: OutlineInputBorder())),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF00BFA5), foregroundColor: Colors.white),
+            onPressed: () {
+              final amt = int.tryParse(_qtyCtrl.text) ?? 0;
+              if (amt <= 0 || amt % 100000 != 0) { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('The amount must be a multiple of 100000'))); return; }
+              if (JimmaWalletState.points >= amt) { setState(() => JimmaWalletState.points -= amt); widget.onUpdate?.call(); ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Withdraw $amt via $currency ($payMethod) submitted!'))); }
+            },
+            child: const Text('Withdraw'),
+          ),
+        ]),
+        ListView(padding: const EdgeInsets.all(14), children: [
+          ElevatedButton(onPressed: () { if (JimmaWalletState.points >= 100000) { setState(() { JimmaWalletState.points -= 100000; JimmaWalletState.coins += 90000; }); widget.onUpdate?.call(); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('The amount must be a multiple of 100000'))); } }, child: const Text('Exchange 100,000 Points -> 90,000 Coins')),
+        ]),
+        ListView(padding: const EdgeInsets.all(14), children: [
+          TextField(controller: _toIdCtrl, decoration: const InputDecoration(labelText: 'Recipient User ID', border: OutlineInputBorder())),
+          const SizedBox(height: 10),
+          ElevatedButton(onPressed: () { if (JimmaWalletState.points >= 100000 && _toIdCtrl.text.isNotEmpty) { setState(() => JimmaWalletState.points -= 100000); widget.onUpdate?.call(); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Minimum 100,000 Points required'))); } }, child: const Text('Transfer 100,000 Points')),
+        ]),
+      ]),
+    );
+  }
+}
